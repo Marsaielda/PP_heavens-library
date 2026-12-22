@@ -29,8 +29,11 @@ export class LibraryMap {
     for (const teleport of library.teleports) {
       if (teleport.kind === "PAIR") {
         this.marks.set(teleport.from.key(), { type: "PAIR", number: teleport.number, trigger: teleport.trigger });
-      } else if (teleport.kind !== "DEAD_END") {
+      } else if (teleport.kind === "GARDEN_UP") {
         this.marks.set(teleport.from.key(), { type: "GARDEN_DOOR", number: teleport.number, trigger: teleport.trigger });
+      } else if (teleport.kind === "GARDEN_DOWN") {
+        // It works from both sides, so it gets no arrow.
+        this.marks.set(teleport.from.key(), { type: "GARDEN_DOOR", number: teleport.number, trigger: null });
       } else {
         this.marks.set(teleport.from.key(), { type: "ONE_WAY_FROM", number: teleport.number, trigger: teleport.trigger });
         this.marks.set(teleport.to.key(), { type: "ONE_WAY_TO", number: teleport.number, trigger: null });

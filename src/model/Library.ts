@@ -7,6 +7,12 @@ import { routesAreGood } from "./Routes.ts";
 import type { Teleport } from "./Teleport.ts";
 import { TeleportPlacer } from "./TeleportPlacer.ts";
 
+/** Where a step ends up, and which way you're moving when you get there. */
+export interface Arrival {
+  readonly place: Place;
+  readonly moving: Direction;
+}
+
 const BUILD_ATTEMPTS = 200;
 const PLACEMENT_ATTEMPTS = 10;
 
@@ -25,16 +31,17 @@ function stepKey(cell: Place, moving: Direction): string {
 export class Library {
   private readonly layers: readonly Layer[];
   readonly teleports: readonly Teleport[];
-  private readonly arrivals = new Map<string, Place>();
+  private readonly arrivals = new Map<string, Arrival>();
   private readonly cutOff = new Set<string>();
 
   private constructor(layers: readonly Layer[], teleports: readonly Teleport[]) {
     this.layers = [...layers];
     this.teleports = [...teleports];
     for (const teleport of teleports) {
-      this.arrivals.set(stepKey(teleport.from, teleport.trigger), teleport.to);
-      if (teleport.kind === "DEAD_END" || teleport.kind === "GARDEN_UP") {
+      this.arrivals.set(stepKey(teleport.from, teleport.trigger), { place: teleport.to, moving: teleport.arrival });
+      if (teleport.kind === "DEAD_END") {
         // You can never stand on a turn that teleports you away from a dead end, nor in that empty dead end.
+        // (The garden doorway's turn is different: coming back down from the garden puts you on it.)
         this.cutOff.add(teleport.from.key());
         this.cutOff.add(this.deadEndBehind(teleport).key());
       }
@@ -87,7 +94,12 @@ export class Library {
 
   /** Where you end up after stepping into a cell while moving in a direction: a teleport's far end, or the cell. */
   arrivalAfterStep(entered: Place, moving: Direction): Place {
-    return this.arrivals.get(stepKey(entered, moving)) ?? entered;
+    return this.arrive(entered, moving).place;
+  }
+
+  /** The same, and the direction you're moving in once you've arrived (another one after some teleports). */
+  arrive(entered: Place, moving: Direction): Arrival {
+    return this.arrivals.get(stepKey(entered, moving)) ?? { place: entered, moving };
   }
 
   /** False for the few cells nobody can ever stand on: a dead-end teleport's turn and the dead end behind it. */

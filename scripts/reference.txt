@@ -1,8 +1,8 @@
 ### 5 4 0
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -10,9 +10,9 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +---+   +   +   +
 |               |
 +   +---+---+   +
-|   |           |
+|   | G         |
 +   +   +   +   +
-|    vG |   |   |
+|       |   |   |
 +---+---+---+---+
 
 Layer 3
@@ -110,121 +110,121 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 5 4 3
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|       |   |   |
+|       |       |
++   +   +   +   +
+|   |       |   |
 +   +---+   +   +
-|   |    >G     |
-+   +   +---+   +
-|       |   |   |
-+---+   +   +   +
-|               |
+|     G |       |
++   +   +---+---+
+|   |           |
 +---+---+---+---+
 
 Layer 3
 +---+---+---+---+---+
-|<G         | b     |
+|   |           |   |
++   +---+   +---+   +
+|               |   |
++---+   +---+   +   +
+|^1         |    >3 |
 +   +   +   +   +---+
 |   |   |           |
-+---+   +   +---+---+
++   +---+---+---+---+
+|                   |
++   +---+   +---+---+
+|vC     |           |
++---+---+   +   +   +
+|       |   |   |   |
++   +---+   +---+   +
+|                v2 |
++   +---+---+---+---+
+|                   |
++   +---+   +---+---+
+| b     |           |
++---+---+   +   +   +
+|       |   |   |   |
++   +---+   +---+   +
+|                   |
++   +---+---+---+---+
+|                   |
++   +---+   +---+---+
 |       |           |
-+---+   +---+   +   +
-|               |   |
-+---+   +---+---+   +
-|            ^1 |   |
-+   +---+---+   +---+
-|       |           |
-+---+   +   +---+---+
-|<C         |       |
-+   +---+   +   +---+
-|   |               |
-+---+   +---+---+   +
-|               |   |
-+   +---+---+   +---+
-|       |           |
-+---+   +   +---+---+
-|           |       |
-+   +---+   +   +---+
-|   |               |
-+---+   +---+---+   +
-|               |   |
-+   +---+---+   +---+
-|v2     |           |
 +---+---+   +---+---+
 
 Layer 2
 +---+---+---+---+---+
-|               |   |
+|           |   |   |
 +---+   +   +   +   +
-|       |   |     a |
+|<3     |        >G |
++   +   +   +---+---+
+|   |   |   |       |
++   +   +   +   +---+
+|   |               |
 +---+   +   +---+---+
-|<1     |           |
-+   +   +   +---+   +
 |   |   |           |
-+   +---+   +---+   +
-|   |   |       |   |
-+   +   +   +   +   +
-|    >B |   |   |   |
++   +   +   +   +---+
+|           |       |
++---+   +---+   +---+
+|       |       |   |
++---+---+   +   +   +
+|           |    >A |
++---+   +   +---+---+
+|   |   |           |
++   +   +   +   +---+
+| c         |       |
++---+   +---+   +---+
+|       |       |   |
 +---+---+   +   +   +
 |           |       |
-+---+---+   +---+---+
-|<3              ^3 |
-+   +---+   +---+   +
-|   |   |       |   |
-+   +   +   +   +   +
-|    >2 |   |   |   |
-+---+---+   +   +   +
-|           |v4     |
-+---+---+   +---+---+
-|                   |
-+   +---+   +---+   +
-|   |   |       |   |
-+   +   +   +   +   +
-|v4     |   |   |   |
++---+   +   +---+---+
+|   |   |           |
++   +   +   +   +---+
+|           |       |
 +---+---+   +---+---+
 
 Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+---+   +---+---+
-|       |   |       |
-+   +   +   +   +   +
-|   |   |       |   |
-+   +---+   +---+   +
-|           |       |
-+   +---+   +---+---+
+|       |       |   |
++---+   +---+   +   +
 |                   |
-+   +   +   +---+---+
-|   |   |   | c     |
-+---+   +   +   +---+
++---+   +---+   +---+
 |                   |
-+---+---+   +---+   +
-|               |   |
-+   +   +   +   +---+
-|   |   |   |       |
-+   +   +   +---+---+
-|   |   |   |       |
-+---+   +   +   +---+
-|                >A |
-+---+---+   +---+   +
-|               |   |
-+   +   +   +   +---+
-|   |   |   |       |
-+   +   +   +---+---+
-|   |   |   |       |
-+---+   +   +   +---+
++   +   +---+---+---+
+|   |<1             |
++   +---+---+---+   +
+|<2                 |
++---+---+---+   +---+
+|                 a |
++---+   +---+   +   +
+|       |       |   |
++---+   +---+   +---+
+|   |               |
++   +---+---+---+   +
+|                   |
++---+---+---+   +---+
+|                >B |
++---+   +---+   +   +
+|       |       |   |
++---+   +---+   +---+
+|   |               |
++   +---+---+---+   +
+|                   |
++---+---+---+   +---+
 |                   |
 +---+---+   +---+---+
 ### 5 4 -7842060091832842566
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|    >G |   |   |
+| G     |   |   |
 +   +   +   +   +
 |   |       |   |
 +   +---+   +   +
@@ -328,8 +328,8 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 5 4 -5716302468531088025
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -339,7 +339,7 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +---+   +   +---+
 |   |   |       |
 +   +   +   +   +
-|    <G     |   |
+|         G |   |
 +---+---+---+---+
 
 Layer 3
@@ -437,8 +437,8 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 8 4 0
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -448,7 +448,7 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +   +---+---+   +
 |   |   |       |
 +   +   +   +   +
-|    >G     |   |
+| G         |   |
 +---+---+---+---+
 
 Layer 3
@@ -546,14 +546,14 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 8 4 3
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|               |
+| G             |
 +   +---+   +---+
-|vG             |
+|               |
 +---+   +   +---+
 |       |       |
 +   +   +   +---+
@@ -655,8 +655,8 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 8 4 -6370854535856443458
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -666,7 +666,7 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +---+   +---+   +
 |       |   |   |
 +   +   +   +   +
-|   |    <G     |
+|   |         G |
 +---+---+---+---+
 
 Layer 3
@@ -764,117 +764,117 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 8 4 -6546269333791226213
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
 |       |       |
-+   +   +   +---+
-|vG |           |
 +   +---+   +---+
-|       |       |
-+   +---+   +   +
-|           |   |
+|               |
++---+   +   +---+
+|               |
++---+   +   +   +
+|     G |   |   |
 +---+---+---+---+
 
 Layer 3
 +---+---+---+---+---+---+---+---+
-|<C     |   |   |     b |    >G |
-+   +   +   +   +---+   +   +   +
-|   |       |               |   |
-+---+   +   +   +---+---+   +---+
-|       |   |           |       |
-+   +---+   +---+   +   +---+   +
+|^1             |   |           |
++   +   +---+   +   +   +---+---+
+|   |   |   |    >A |           |
++---+   +   +---+---+   +---+   +
+|                   |   |   |   |
++   +---+   +---+   +   +   +   +
+|       |    ^2 |v4             |
++---+   +   +   +---+   +   +   +
+|       |   |       |   |   |   |
++   +   +---+---+   +---+   +---+
+|   |    ^2 |       |           |
++---+   +   +   +   +   +---+---+
+|       |       |       |    >1 |
++   +---+---+   +---+   +---+   +
+|   |<3             |           |
++---+   +   +   +---+   +   +   +
+|       |   |       |   |   |   |
++   +   +---+---+   +---+   +---+
+|   |       |       |           |
++---+   +   +   +   +   +---+---+
+| c     |       |       |       |
++   +---+---+   +---+   +---+   +
 |   |               |           |
-+---+---+---+   +   +   +---+   +
-|               |   |   |   |   |
-+---+---+   +   +   +   +   +---+
-|           |   |   |           |
-+   +---+   +   +   +---+---+---+
-|   |   |   |                   |
-+   +   +   +---+---+   +---+---+
-|v4         |                   |
-+---+---+---+   +   +   +---+   +
-|               |   |   |   |   |
-+---+---+   +   +   +   +   +---+
-|           |   |   |           |
-+   +---+   +   +   +---+---+---+
-|   |   |   |                   |
-+   +   +   +---+---+   +---+---+
-|           |                   |
-+---+---+---+   +   +   +---+   +
-|               |   |   |   |   |
-+---+---+   +   +   +   +   +---+
-|        v3 |   |   |           |
++---+   +   +   +---+   +   +   +
+|       |   |       |   |   |   |
++   +   +---+---+   +---+   +---+
+|   |       |       |           |
 +---+---+---+---+   +---+---+---+
 
 Layer 2
 +---+---+---+---+---+---+---+---+
-|       |       |   |   |    ^A |
-+   +   +---+   +   +   +---+   +
-|   |       |                   |
-+   +---+   +   +---+---+   +---+
-|       |   |   |       |   |   |
-+   +   +   +   +   +   +   +   +
-|   |   |           |           |
+|    ^B |                       |
++---+   +   +   +---+---+   +   +
+|           |   |   |       |   |
++---+---+---+   +   +---+   +   +
+|       |                   |   |
++   +   +---+   +   +---+   +---+
+|   |           |       |       |
 +   +   +   +   +---+---+---+   +
-|   |   |   |   |       |       |
-+   +---+   +   +---+   +---+---+
-|           |                   |
-+---+---+   +   +   +---+---+---+
-|           |   |   |   |       |
-+   +---+---+   +---+   +---+   +
+|   |       |           |       |
++   +---+---+   +   +---+---+---+
+|       |       |               |
++---+   +---+   +   +   +---+   +
+|   |            >3 |   |   |   |
++   +---+   +---+---+---+   +   +
 |       |                       |
 +   +   +   +   +---+---+---+   +
-|   |   |   |   |       |    >1 |
-+   +---+   +   +---+   +---+---+
-|           |                   |
-+---+---+   +   +   +---+---+---+
-|        >4 |   |   |   |       |
-+   +---+---+   +---+   +---+   +
+|   |       |           |     a |
++   +---+---+   +   +---+---+---+
+|       |       |               |
++---+   +---+   +   +   +---+   +
+|   |               |   |   |   |
++   +---+   +---+---+---+   +   +
 |       |                       |
 +   +   +   +   +---+---+---+   +
-|   |   |   |   |       |     c |
-+   +---+   +   +---+   +---+---+
-|           |                   |
+|   |       |           |       |
++   +---+---+   +   +---+---+---+
+|       |       |               |
 +---+---+---+---+   +---+---+---+
 
 Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+---+---+---+   +---+---+---+
-|^2         |   |           |   |
-+   +---+---+   +   +---+---+   +
-|                               |
-+---+---+---+---+   +---+---+   +
-|           |       |   |   |   |
-+   +   +---+   +   +   +   +   +
-|   |           |               |
-+---+   +---+   +---+---+   +   +
-|   |                       |   |
-+   +---+---+---+   +---+   +---+
-|<B              v3 |           |
-+---+---+   +---+---+---+---+---+
-|                               |
-+   +---+   +   +---+---+---+---+
-|       |   |       |        ^1 |
-+---+   +---+   +---+---+   +   +
-|   |                       |   |
-+   +---+---+---+   +---+   +---+
-| a                 |           |
-+---+---+   +---+---+---+---+---+
-|^2                             |
-+   +---+   +   +---+---+---+---+
-|       |   |       |           |
-+---+   +---+   +---+---+   +   +
-|   |                       |   |
-+   +---+---+---+   +---+   +---+
-|                   |           |
+|   |           |           |   |
++   +   +---+   +   +---+   +   +
+|<G         |           |       |
++---+---+---+   +---+---+---+   +
+|               |               |
++---+   +   +---+   +---+   +   +
+|       |               |   |   |
++   +   +---+---+   +---+   +   +
+|       |               |   |   |
++   +   +   +   +   +   +---+---+
+|   |       |   |   |           |
++---+   +   +---+   +---+---+---+
+|       |   |                   |
++---+   +---+   +   +   +---+---+
+|   |   |       |   |         b |
++   +   +---+---+   +---+   +   +
+|       |            ^4 |   |   |
++   +   +   +   +   +   +---+---+
+|   |       |   |   |           |
++---+   +   +---+   +---+---+---+
+|       |   |                   |
++---+   +---+   +   +   +---+---+
+|   |   |       |   |        >C |
++   +   +---+---+   +---+   +   +
+|       |               |   |   |
++   +   +   +   +   +   +---+---+
+|   |       |   |   |           |
 +---+---+---+---+   +---+---+---+
 ### 10 4 0
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -882,9 +882,9 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +---+   +   +---+
 |               |
 +   +---+---+   +
-|^G |   |       |
+|   |   |       |
 +   +   +   +   +
-|           |   |
+| G         |   |
 +---+---+---+---+
 
 Layer 3
@@ -982,31 +982,31 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 10 4 3
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
 |           |   |
 +   +   +---+   +
-|vG |           |
+|   |           |
 +   +   +---+   +
 |       |       |
 +   +   +   +---+
-|   |   |       |
+|   |   | G     |
 +---+---+---+---+
 
 Layer 3
 +---+---+---+---+---+---+---+---+---+---+
 |       |           |   |   |   |       |
 +   +   +---+---+   +   +   +   +   +---+
-|   |v3                 |   |       |   |
+|   |                   |   |       |   |
 +   +---+---+   +---+---+   +---+   +   +
 |           |           |       |       |
 +   +   +---+   +   +---+   +   +---+   +
-|   |           |           |v3         |
+|   |        v2 |           |           |
 +---+---+---+---+   +   +---+---+---+---+
-|                   |   | c     |       |
+|                   |   |^C     |       |
 +   +   +   +---+---+   +   +---+   +   +
 |   |   |                           |   |
 +   +   +---+   +---+   +---+---+   +---+
@@ -1014,15 +1014,15 @@ Layer 3
 +   +---+---+   +   +   +---+   +---+---+
 |   |           |   |                   |
 +---+---+---+---+   +   +---+---+---+---+
-|                   |   |       |       |
+|^4                 |   | b     |       |
 +   +   +   +---+---+   +   +---+   +   +
-|   |   |<2                         |   |
+|   |   |                           |   |
 +   +   +---+   +---+   +---+---+   +---+
-|           |       |       |   |vA     |
+|           |       |       |   |       |
 +   +---+---+   +   +   +---+   +---+---+
-|   |           |   |                   |
+|   |        v2 |   |                   |
 +---+---+---+---+   +   +---+---+---+---+
-|                v4 |   |       |       |
+|                v3 |   |       |       |
 +   +   +   +---+---+   +   +---+   +   +
 |   |   |                           |   |
 +---+---+---+---+---+   +---+---+---+---+
@@ -1031,9 +1031,9 @@ Layer 2
 +---+---+---+---+---+---+---+---+---+---+
 |   |               |                   |
 +   +   +---+   +   +---+   +---+---+---+
-|<G     |   |   |   |               |   |
+|       |   |   |   |               |   |
 +---+---+   +---+   +---+   +---+   +   +
-|        >B |               |   |       |
+|        >G |               |   |       |
 +   +   +---+   +   +---+---+   +   +   +
 |   |           |                   |   |
 +   +---+   +   +---+---+   +---+---+---+
@@ -1041,15 +1041,15 @@ Layer 2
 +---+---+   +---+---+---+---+---+---+   +
 |                                   |   |
 +   +---+---+   +---+   +   +---+---+   +
-|           |   |       |            v1 |
+|           |   |       |            >1 |
 +---+   +---+   +   +---+   +   +---+---+
 |   |   |       |   |       |           |
 +   +---+   +   +---+---+   +---+---+---+
-|           |                        >4 |
+|           |                           |
 +---+---+   +---+---+---+---+---+---+   +
 |                                   |   |
 +   +---+---+   +---+   +   +---+---+   +
-|           |   |       |               |
+|           |   |<B     |            v3 |
 +---+   +---+   +   +---+   +   +---+---+
 |   |   |       |   |       |           |
 +   +---+   +   +---+---+   +---+---+---+
@@ -1062,41 +1062,41 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+---+---+---+---+   +---+---+---+---+
 |               |   |   |           |   |
 +---+---+   +   +   +   +   +---+---+   +
-|           |       |   |           |   |
+|           |     c |   |           |   |
 +   +---+   +---+---+   +---+   +---+   +
-|   |                                   |
+|   |                                >1 |
 +   +   +---+---+   +---+   +   +---+---+
 |               |   |       |           |
 +   +   +---+   +---+   +   +   +   +   +
 |   |                   |   |           |
 +---+---+   +   +   +---+   +---+---+---+
-|           |   |<2                     |
+|           |   |                       |
 +   +---+---+   +---+   +---+---+---+---+
 |   |                   |               |
 +---+---+   +---+---+   +   +   +---+   +
-|       |   | b     |   |   |   |   |   |
+|<A     |   |       |   |   |   |   |   |
 +   +   +---+   +---+   +   +   +   +   +
 |   |                   |   |           |
 +---+---+   +   +   +---+   +---+---+---+
-|<C         |   |                       |
+|           |   |                       |
 +   +---+---+   +---+   +---+---+---+---+
-|   |                   |            >1 |
+|   |                   |               |
 +---+---+   +---+---+   +   +   +---+   +
 |       |   |       |   |   |   |   |   |
 +   +   +---+   +---+   +   +   +   +   +
-|   |                   |   |           |
+|   |                   |   |        v4 |
 +---+---+   +   +   +---+   +---+---+---+
 |           |   |                       |
 +---+---+---+---+---+   +---+---+---+---+
 ### 10 4 5278201146369449885
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|    >G |       |
+| G     |       |
 +   +   +   +---+
 |           |   |
 +---+---+   +   +
@@ -1200,8 +1200,8 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 10 4 -8850755586181686841
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -1211,7 +1211,7 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +   +   +   +   +
 |   |       |   |
 +   +---+   +---+
-|    >G         |
+| G             |
 +---+---+---+---+
 
 Layer 3
@@ -1309,8 +1309,8 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 14 6 0
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -1320,7 +1320,7 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +   +---+---+   +
 |   |   |       |
 +   +   +   +   +
-|    >G     |   |
+| G         |   |
 +---+---+---+---+
 
 Layer 3
@@ -1454,14 +1454,14 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 14 6 3
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
 |               |
 +   +---+---+   +
-|    <G     |   |
+|         G |   |
 +   +---+   +   +
 |   |           |
 +---+   +---+   +
@@ -1599,8 +1599,8 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 14 6 -4761497908953114561
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -1608,20 +1608,20 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +   +   +---+---+
 |               |
 +---+   +   +---+
-|       |       |
+|       |     G |
 +---+   +   +   +
-|    <G     |   |
+|           |   |
 +---+---+---+---+
 
 Layer 3
 +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
 |   |       |           |           |               |   |
 +   +---+   +   +---+   +   +---+   +---+   +---+   +   +
-|       |       |               |   |   |       |       |
+|       |    v3 |               |   |   |       |       |
 +---+   +---+---+   +   +---+---+   +   +---+   +---+   +
-|   |               |           |   |v4     |   |       |
+|   |               |        ^2 |   |    >3 |   |       |
 +   +---+   +---+   +---+---+   +---+---+   +   +---+---+
-|   |       |   |   |   |   |               |   |   |   |
+|   |<4     |   |   |   |   |               |   |   |   |
 +   +   +   +   +---+   +   +---+   +---+---+   +   +   +
 |       |               |                   |       |   |
 +   +   +---+   +   +---+---+---+   +   +---+   +   +   +
@@ -1633,23 +1633,23 @@ Layer 3
 +---+   +---+   +   +   +---+   +---+---+---+   +---+   +
 |   |       |   |       |       |           |       |   |
 +   +---+   +   +---+   +---+   +---+---+   +---+---+   +
-|   |       |       |       |                       |   |
-+   +   +   +---+---+   +   +   +---+---+---+---+   +---+
-|   |   |               |       |                       |
-+   +   +   +   +   +---+   +---+   +---+   +---+---+---+
-|   |   |   |   |   |       |       |   |   |           |
-+   +---+   +   +---+---+---+---+---+   +   +   +---+   +
-|           |           |       |           |       |   |
-+   +---+---+   +   +   +---+   +   +---+---+   +   +---+
-|           |   |   |       |                   |       |
-+---+   +---+   +   +   +---+   +---+---+---+   +---+   +
-|   |       |   |       |       |           |vA     |   |
-+   +---+   +   +---+   +---+   +---+---+   +---+---+   +
-|   |       |       |       |                       |   |
+|   |       |vA     |       |                       |   |
 +   +   +   +---+---+   +   +   +---+---+---+---+   +---+
 |   |   |               |       |                       |
 +   +   +   +   +   +---+   +---+   +---+   +---+---+---+
 |   |   |   |   |   |       |     c |   |   |           |
++   +---+   +   +---+---+---+---+---+   +   +   +---+   +
+|           |           |       |           |       |   |
++   +---+---+   +   +   +---+   +   +---+---+   +   +---+
+|           |   |   |       |                   |    ^1 |
++---+   +---+   +   +   +---+   +---+---+---+   +---+   +
+|   |       |   |       |       |           |       |   |
++   +---+   +   +---+   +---+   +---+---+   +---+---+   +
+|   |       |       |       |                       |   |
++   +   +   +---+---+   +   +   +---+---+---+---+   +---+
+|   |   |               |    >4 |                       |
++   +   +   +   +   +---+   +---+   +---+   +---+---+---+
+|   |   |   |   |   |       |       |   |   |           |
 +   +---+   +   +---+---+---+---+---+   +   +   +---+   +
 |           |           |       |           |       |   |
 +   +---+---+   +   +   +---+   +   +---+---+   +   +---+
@@ -1658,15 +1658,15 @@ Layer 3
 
 Layer 2
 +---+---+---+---+---+---+---+---+---+---+---+---+---+---+
-|           |   |           |<4     |   |           |   |
+|           |   |           |       |   |           |   |
 +---+---+   +   +---+   +   +   +---+   +   +---+   +   +
 |       |           |   |       |           |   |       |
 +   +   +   +---+   +   +   +---+---+---+   +   +   +   +
-|   |       |<1     |   |                   |   |   |   |
+|   |       |       |   |                   |   |   |   |
 +   +---+   +   +---+   +---+   +---+---+   +   +---+   +
-|       |   |   |   |       |   | a     |   |   |       |
+|       |   |   |   |       |   |       |   |   |       |
 +   +---+---+   +   +   +   +---+   +---+   +   +   +---+
-|                   |   |       |           |       |   |
+|                >B |   |     a |           |       |   |
 +---+---+   +   +---+   +   +   +   +   +---+   +   +   +
 |           |           |   |   |   |   |       |       |
 +---+---+   +---+   +   +   +---+   +   +---+---+---+---+
@@ -1674,7 +1674,19 @@ Layer 2
 +   +   +---+---+   +---+---+   +   +---+   +   +   +   +
 |   |                           |       |   |   |   |   |
 +   +---+   +---+   +---+---+---+---+   +---+   +   +   +
-|           |   |vB     |                           |   |
+|           |   |       |                           |   |
++---+---+---+   +---+---+   +   +---+---+   +---+   +   +
+|                           |   |   |       |   |   |   |
++---+---+---+   +---+---+   +   +   +---+   +   +   +   +
+|               |       |   |           |   |   |       |
++---+---+---+---+   +   +   +---+   +   +   +   +---+---+
+|        ^2 |       |   |       |   |   |               |
++---+---+   +---+   +   +   +---+   +   +---+---+---+---+
+|       |           |       |       |                   |
++   +   +---+---+   +---+---+   +   +---+   +   +   +   +
+|   |                           |       |   |   |   |   |
++   +---+   +---+   +---+---+---+---+   +---+   +   +   +
+|           |   |       |                           |   |
 +---+---+---+   +---+---+   +   +---+---+   +---+   +   +
 |                           |   |   |       |   |   |   |
 +---+---+---+   +---+---+   +   +   +---+   +   +   +   +
@@ -1685,33 +1697,33 @@ Layer 2
 |       |           |       |       |                   |
 +   +   +---+---+   +---+---+   +   +---+   +   +   +   +
 |   |                           |       |   |   |   |   |
-+   +---+   +---+   +---+---+---+---+   +---+   +   +   +
-|        v3 |   |       |                           |   |
-+---+---+---+   +---+---+   +   +---+---+   +---+   +   +
-|                           |   |   |       |   |   |   |
-+---+---+---+   +---+---+   +   +   +---+   +   +   +   +
-|               |       |   |           |   |   |       |
-+---+---+---+---+   +   +   +---+   +   +   +   +---+---+
-|        ^1 |       |   |       |   |   |               |
-+---+---+   +---+   +   +   +---+   +   +---+---+---+---+
-|       |           |       |       |                   |
-+   +   +---+---+   +---+---+   +   +---+   +   +   +   +
-|   |                           |       |   |   |   |   |
 +---+---+---+---+---+---+---+   +---+---+---+---+---+---+
 
 Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+---+---+---+---+---+---+   +---+---+---+---+---+---+
-|               |           |                   |    ^C |
+|<C             |           |                   |       |
 +   +---+   +   +   +---+   +   +   +---+---+   +---+   +
 |   |       |       |   |       |   |           |       |
 +---+---+   +---+---+   +---+---+---+   +---+   +   +---+
-|                            >2 |       |   |   |       |
+|                               |       |   |   |       |
 +   +---+---+   +---+---+---+   +   +---+   +---+   +---+
-|   |       |   |    ^G |   |   |                   |   |
+|   |       |   |       |   |   |                   |   |
 +   +---+   +   +---+   +   +   +---+   +---+   +---+   +
 |       |   |   |   |               |   |   |   |       |
 +   +   +   +   +   +---+---+   +   +   +   +---+   +   +
-|   |       |   | b             |                   |   |
+|   |       |   |<G             |                   |   |
++   +   +---+   +---+   +   +---+---+---+   +---+---+   +
+|   |       |   |                       |       |   |   |
++   +   +   +---+   +   +   +---+---+   +   +---+   +---+
+|   |   |   |       |   |       |       |               |
++   +---+   +---+   +   +   +---+---+---+   +---+---+---+
+|                   |   |                               |
++---+---+---+---+---+   +---+---+---+---+---+   +---+---+
+|           |                                   |       |
++---+---+   +---+   +---+---+   +---+   +---+---+   +   +
+|   |   |       |   |           |   |   |        >1 |   |
++   +   +   +---+   +   +---+   +   +---+   +---+---+---+
+|                   |   |   |                           |
 +   +   +---+   +---+   +   +---+---+---+   +---+---+   +
 |   |       |   |                       |       |   |   |
 +   +   +   +---+   +   +   +---+---+   +   +---+   +---+
@@ -1723,19 +1735,7 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+---+   +---+   +---+---+   +---+   +---+---+   +   +
 |   |   |       |   |           |   |   |           |   |
 +   +   +   +---+   +   +---+   +   +---+   +---+---+---+
-|                   |   |   |                           |
-+   +   +---+   +---+   +   +---+---+---+   +---+---+   +
-|   |    >3 |   |                       |       |   |   |
-+   +   +   +---+   +   +   +---+---+   +   +---+   +---+
-|   |   |   |       |   |       |       |               |
-+   +---+   +---+   +   +   +---+---+---+   +---+---+---+
-|<2                 |   |                               |
-+---+---+---+---+---+   +---+---+---+---+---+   +---+---+
-|           |                                   |       |
-+---+---+   +---+   +---+---+   +---+   +---+---+   +   +
-|   |   |       |   |           |   |   |           |   |
-+   +   +   +---+   +   +---+   +   +---+   +---+---+---+
-|                   |   |   |                           |
+|                   |   |   |                         b |
 +   +   +---+   +---+   +   +---+---+---+   +---+---+   +
 |   |       |   |                       |       |   |   |
 +   +   +   +---+   +   +   +---+---+   +   +---+   +---+
@@ -1744,8 +1744,8 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 14 6 5387132291054801736
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -1753,7 +1753,7 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +   +   +   +---+
 |               |
 +   +---+---+   +
-|   |    >G     |
+|   | G         |
 +   +   +---+---+
 |               |
 +---+---+---+---+
@@ -1889,8 +1889,8 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 20 8 0
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
@@ -1900,7 +1900,7 @@ Hidden garden layer (the gap at the top leads out into the garden)
 +   +---+---+   +
 |   |   |       |
 +   +   +   +   +
-|    >G     |   |
+| G         |   |
 +---+---+---+---+
 
 Layer 3
@@ -2070,16 +2070,16 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 20 8 3
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
 |               |
 +   +---+---+   +
-|           |   |
+|         G |   |
 +   +---+   +   +
-|   |    vG     |
+|   |           |
 +---+   +---+   +
 |           |   |
 +---+---+---+---+
@@ -2251,14 +2251,14 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 20 8 -1011198686634303647
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|^G             |
+|               |
 +   +---+   +---+
-|       |       |
+| G     |       |
 +---+   +   +---+
 |               |
 +   +---+   +---+
@@ -2432,16 +2432,16 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 20 8 1803701666247052343
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|   |        ^G |
+|   |           |
 +   +   +---+   +
 |               |
 +   +---+   +---+
-|   |       |   |
+|   | G     |   |
 +   +   +   +   +
 |   |   |       |
 +---+---+---+---+
@@ -2456,21 +2456,21 @@ Layer 3
 +   +---+---+---+   +---+   +---+   +   +---+   +---+---+   +---+   +---+   +---+
 |   |               |           |   |   |   |   |                               |
 +   +---+---+---+---+---+---+---+   +---+   +   +---+---+---+---+---+---+   +   +
-|   |                                       |   |       |               |   |   |
+|   |                                       |   | b     |               |   |   |
 +   +---+---+---+   +---+---+   +---+---+   +---+   +---+---+   +---+   +   +   +
-|               |   |       |           |v2         |           |       |   |   |
+|               |   |       |           |           |           |       |   |   |
 +   +---+   +   +---+   +---+   +---+---+---+   +---+   +   +---+   +   +   +   +
-|       |   |       |           |           |   |       |   |   |   |   |   |   |
+|vG     |   |       |           |           |   |       |   |   |   |   |   |   |
 +---+---+   +---+   +   +---+   +   +---+   +---+   +---+   +   +   +   +   +---+
 |           |           |               |               |   |       |   |       |
 +---+---+   +   +---+---+   +---+   +---+   +---+---+   +   +---+---+   +   +   +
-|           |           |       |       |               |v1             |   |   |
+|           |           |       |       |               |               |   |   |
 +---+---+---+---+   +---+   +   +   +   +---+---+   +   +---+---+---+---+   +---+
-|                   |       |   |   |           |   |   |                       |
+|<C                 |       |   |   |           |   |   |                       |
 +   +   +---+   +   +   +---+   +---+---+---+   +   +---+---+   +   +   +---+   +
-|   |   |   |   |   |   |                   |   |           |   |   | c     |   |
+|   |   |   |   |   |   |                   |   |           |   |   |       |   |
 +---+---+   +   +   +   +---+---+---+---+---+   +   +---+   +---+   +---+---+---+
-|       |       |   |                               |   |                       |
+|       |v3     |   |                               |   |                       |
 +   +   +---+---+   +---+   +   +---+---+---+---+---+   +---+---+---+---+---+---+
 |   |                       |   |                                   |       |   |
 +   +---+---+---+---+---+---+   +   +---+---+   +---+---+---+   +---+   +---+   +
@@ -2478,11 +2478,11 @@ Layer 3
 +---+   +---+---+---+---+   +   +   +   +---+---+---+   +---+   +---+   +---+   +
 |   |                       |       |   |           |   |           |   |       |
 +   +---+---+   +   +---+   +---+---+---+   +---+   +   +   +---+   +   +---+---+
-|               |       |   |                   |   |   |   |       |           |
+|               |       |   |                   |   |   |   |    >3 |           |
 +---+---+   +   +---+---+   +---+   +---+   +---+---+   +   +---+---+   +   +   +
-|           |v2         |       |       |               |               |   |   |
+|           |           |       |       |               |               |   |   |
 +---+---+---+---+   +---+   +   +   +   +---+---+   +   +---+---+---+---+   +---+
-|<A                 |       |   |   |           |   |   |                       |
+|                   |       |   |   |           |   |   |                       |
 +   +   +---+   +   +   +---+   +---+---+---+   +   +---+---+   +   +   +---+   +
 |   |   |   |   |   |   |                   |   |           |   |   |       |   |
 +---+---+   +   +   +   +---+---+---+---+---+   +   +---+   +---+   +---+---+---+
@@ -2509,7 +2509,7 @@ Layer 2
 +   +   +---+   +   +---+---+---+---+   +   +   +   +---+   +   +---+   +---+---+
 |   |   |       |   |                   |       |       |           |   |       |
 +---+   +   +---+   +   +---+---+---+---+---+   +   +---+   +---+---+   +---+   +
-|       |   |    vG |   |                       |   |       |           |   |   |
+|       |   |       |   |                       |   |<B     |           |   |   |
 +   +---+   +---+---+   +---+---+   +   +---+   +   +   +---+   +---+   +   +   +
 |                               |   |   |   |   |   |   |   |   |   |           |
 +   +---+   +---+---+---+   +---+---+---+   +   +   +---+   +   +   +---+   +---+
@@ -2519,11 +2519,27 @@ Layer 2
 +---+   +---+   +   +---+   +   +---+   +   +---+   +   +---+---+   +   +---+   +
 |               |       |   |       |   |           |               |           |
 +   +---+---+---+   +---+   +---+   +   +   +   +---+   +   +   +   +   +---+   +
-|           |       |       |   |   |   |   |                   |   |           |
+|           |    v2 |       |   |   |   |   |                   |   |           |
 +   +   +   +---+---+   +   +   +---+---+   +   +   +---+---+---+   +---+---+---+
 |   |   |   |           |                   |   |           |                   |
 +---+   +   +---+---+   +---+---+---+   +   +   +---+---+   +   +---+---+   +   +
-|                   |               |   |   |               |   |^C     |   |   |
+|                   |               |   |   |               |   | a     |   |   |
++   +---+   +---+   +---+---+---+---+   +   +---+   +---+   +---+   +---+---+   +
+|   |       |   |                       |       |   |   |           |           |
++---+---+---+   +---+---+---+---+   +---+---+   +---+   +---+---+   +   +---+---+
+|                   |           |   |                           |       |   |   |
++---+---+---+---+   +   +---+   +---+   +   +---+---+---+   +---+   +---+   +   +
+|                       |   |           |   |               |   |           |   |
++   +---+---+---+   +---+   +---+---+---+---+   +---+---+---+   +   +---+---+   +
+|       |           |                           |           |   |   |   |       |
++---+---+---+---+---+   +---+---+---+   +   +   +   +---+   +   +   +   +---+   +
+|                       |<4         |   |   |   |   |   |   |   |           |   |
++   +---+---+---+   +---+   +---+   +   +   +   +---+   +   +   +   +   +---+   +
+|        >1 |       |       |   |   |   |   |                   |   |           |
++   +   +   +---+---+   +   +   +---+---+   +   +   +---+---+---+   +---+---+---+
+|   |   |   |           |                   |   |           |                   |
++---+   +   +---+---+   +---+---+---+   +   +   +---+---+   +   +---+---+   +   +
+|                   |               |   |   |v4             |   |^2     |   |   |
 +   +---+   +---+   +---+---+---+---+   +   +---+   +---+   +---+   +---+---+   +
 |   |       |   |                       |       |   |   |           |           |
 +---+---+---+   +---+---+---+---+   +---+---+   +---+   +---+---+   +   +---+---+
@@ -2538,29 +2554,13 @@ Layer 2
 |           |       |       |   |   |   |   |                   |   |           |
 +   +   +   +---+---+   +   +   +---+---+   +   +   +---+---+---+   +---+---+---+
 |   |   |   |           |                   |   |           |                   |
-+---+   +   +---+---+   +---+---+---+   +   +   +---+---+   +   +---+---+   +   +
-|                   |               |   |   |               |   | b     |   |   |
-+   +---+   +---+   +---+---+---+---+   +   +---+   +---+   +---+   +---+---+   +
-|   |       |   |                       |       |   |   |           |           |
-+---+---+---+   +---+---+---+---+   +---+---+   +---+   +---+---+   +   +---+---+
-|                   |           |   |<4                         |       |   |   |
-+---+---+---+---+   +   +---+   +---+   +   +---+---+---+   +---+   +---+   +   +
-|                       |   |           |   |               |   |           |   |
-+   +---+---+---+   +---+   +---+---+---+---+   +---+---+---+   +   +---+---+   +
-|       |           |                           |        ^1 |   |   |   |       |
-+---+---+---+---+---+   +---+---+---+   +   +   +   +---+   +   +   +   +---+   +
-|                       |           |   |   |   |   |   |   |   |           |   |
-+   +---+---+---+   +---+   +---+   +   +   +   +---+   +   +   +   +   +---+   +
-|           |       |       |   |   |   |   |                   |   |           |
-+   +   +   +---+---+   +   +   +---+---+   +   +   +---+---+---+   +---+---+---+
-|   |   |   |           |                   |   |           |                   |
 +---+---+---+---+---+---+---+---+---+---+   +---+---+---+---+---+---+---+---+---+
 
 Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+---+---+---+---+---+---+---+---+---+   +---+---+---+---+---+---+---+---+---+
 |   |       |           |           |                   |   |           |       |
 +   +   +---+   +---+   +---+   +   +   +---+---+   +---+   +   +---+---+   +---+
-|   |   |       |               |   |           |           |           |   |   |
+|   |   |     c |               |   |           |           |           |   |   |
 +   +   +---+---+---+---+---+   +   +   +---+   +---+   +   +---+---+   +   +   +
 |                           |   |       |   |   |       |           |       |   |
 +   +   +   +---+   +---+---+   +---+---+   +   +---+   +---+---+   +   +   +   +
@@ -2568,13 +2568,29 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+   +---+   +---+   +   +---+   +---+---+---+   +---+   +---+   +---+   +   +
 |                   |   |   |   |   |               |       |   |       |       |
 +---+---+---+---+   +   +   +   +   +   +---+---+---+---+---+   +---+   +---+   +
-|<3         |       |   |   |   |   |   |               |               |       |
+|           |       |   |   |   |   |   |               |               |       |
 +   +   +---+   +   +---+   +   +   +---+   +---+   +   +   +---+---+---+   +---+
 |   |   |       |           |   |   |       |       |   |   |               |   |
 +   +   +---+   +---+   +---+   +---+   +---+---+   +   +   +---+   +---+   +   +
-|   |           |                   |           |   |               |           |
+|   |           |                   |           |   |               |        >A |
 +   +---+   +   +---+   +   +---+   +---+   +---+---+   +---+   +---+   +---+---+
 |       |   |       |       |                           |   |                   |
++   +---+   +---+   +---+   +   +---+---+---+---+---+---+   +---+---+   +   +   +
+|       |       |       |   |                                       |   |   |   |
++   +---+   +---+---+   +   +---+   +---+---+---+---+---+---+---+   +   +---+   +
+|   |       |   |   |   |       |   |                   |       |               |
++   +   +---+   +   +---+---+   +   +   +---+---+---+---+   +---+   +---+---+---+
+|                           |   |                           |   |   |           |
++---+---+---+---+   +---+   +---+   +   +---+---+---+---+---+   +---+   +   +---+
+|           |       |               |   |   |               |   |       |   |   |
++   +   +   +   +---+   +---+   +   +---+   +   +---+   +---+   +   +---+---+   +
+|   |   |       |           |   |                   |           |               |
++   +---+   +---+   +---+---+---+   +   +---+---+---+---+---+---+   +---+---+   +
+|       |   |       |               |   |                                   |   |
++   +---+   +---+---+   +---+---+   +   +   +---+   +---+---+---+   +---+   +---+
+|   |       |           |       |   |   |   |       |           |   |   |       |
++   +---+   +   +---+   +   +---+   +---+   +---+---+   +---+   +---+   +---+---+
+|       |   |       |       |                           |   |                >1 |
 +   +---+   +---+   +---+   +   +---+---+---+---+---+---+   +---+---+   +   +   +
 |       |       |       |   |                                       |   |   |   |
 +   +---+   +---+---+   +   +---+   +---+---+---+---+---+---+---+   +   +---+   +
@@ -2593,61 +2609,35 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 |       |   |       |       |                           |   |                   |
 +   +---+   +---+   +---+   +   +---+---+---+---+---+---+   +---+---+   +   +   +
 |       |       |       |   |                                       |   |   |   |
-+   +---+   +---+---+   +   +---+   +---+---+---+---+---+---+---+   +   +---+   +
-|   |       |   |   |   |       |   |                   |       |               |
-+   +   +---+   +   +---+---+   +   +   +---+---+---+---+   +---+   +---+---+---+
-|                           |   |                           |   |   |<4         |
-+---+---+---+---+   +---+   +---+   +   +---+---+---+---+---+   +---+   +   +---+
-|<3         |       |               |   |   |               |   |       |   |   |
-+   +   +   +   +---+   +---+   +   +---+   +   +---+   +---+   +   +---+---+   +
-|   |   |       |           |   |                   |           |               |
-+   +---+   +---+   +---+---+---+   +   +---+---+---+---+---+---+   +---+---+   +
-|       |   |     a |               |   |                                   |   |
-+   +---+   +---+---+   +---+---+   +   +   +---+   +---+---+---+   +---+   +---+
-|   |       |           |       |   |   |   |       |           |   |   |vB     |
-+   +---+   +   +---+   +   +---+   +---+   +---+---+   +---+   +---+   +---+---+
-|       |   |       |       |                           |   |                   |
-+   +---+   +---+   +---+   +   +---+---+---+---+---+---+   +---+---+   +   +   +
-|       |       |       |   |                                       |   |   |   |
 +---+---+---+---+---+---+---+---+---+---+   +---+---+---+---+---+---+---+---+---+
 ### 7 5 0
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|       |       |
+| G     |       |
 +   +   +   +---+
 |   |           |
 +   +   +   +   +
-|   |   |   |vG |
+|   |   |   |   |
 +---+   +---+   +
 |               |
 +---+---+---+---+
 
 Layer 3
 +---+---+---+---+---+---+---+
-|   | b     |   |   |    ^G |
+|   |^G     |   |   |    ^C |
 +   +   +---+   +   +---+   +
 |       |   |           |   |
 +   +---+   +   +---+   +   +
-|        >C |   |       |   |
+|         b |   |^1     |   |
 +---+   +---+   +   +---+   +
-|       |       |           |
+|^1     |       |           |
 +   +---+   +   +---+   +---+
 |           |               |
-+---+   +   +   +---+   +   +
-|   |   |   |   |           |
-+   +---+   +   +---+   +---+
-|           |       |       |
-+   +---+   +   +---+   +---+
-|       |   |           |   |
-+   +---+   +---+   +---+   +
-|<2     |           |   |   |
-+---+   +   +   +   +   +   +
-|       |   |   |       |   |
 +---+   +   +   +---+   +   +
 |   |   |   |   |           |
 +   +---+   +   +---+   +---+
@@ -2659,30 +2649,40 @@ Layer 3
 +---+   +   +   +   +   +   +
 |       |   |   |       |   |
 +---+   +   +   +---+   +   +
+|   |   |   |   |        >4 |
++   +---+   +   +---+   +---+
+|           |       |       |
++   +---+   +   +---+   +---+
+|       |   |           |   |
++   +---+   +---+   +---+   +
+|v3     |           |   |   |
++---+   +   +   +   +   +   +
+|       |   |   |       |   |
++---+   +   +   +---+   +   +
 |   |   |   |   |           |
 +   +---+   +   +---+   +---+
-|        v4 |       |       |
+|           |       |       |
 +---+---+---+   +---+---+---+
 
 Layer 2
 +---+---+---+---+---+---+---+
 |               |           |
 +---+---+   +   +   +---+   +
-|       |   |v3     |     c |
+|^B     |   |       |       |
 +   +---+   +---+   +---+---+
 |                           |
 +   +---+---+---+---+---+   +
-|   |       |       |       |
+|   |    ^2 |       |       |
 +   +   +   +   +---+   +   +
 |       |   |           |   |
 +   +   +   +---+---+---+---+
 |   |   |   |           |   |
 +   +   +   +   +---+---+   +
-|                           |
+|                         a |
 +---+   +---+   +---+   +---+
-|           |       |vA     |
+|           |       |       |
 +---+---+---+   +   +---+---+
-|^4             |           |
+|               |           |
 +   +---+---+   +---+---+---+
 |   |   |                   |
 +   +   +   +---+---+---+---+
@@ -2703,31 +2703,31 @@ Layer 2
 
 Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+---+---+   +---+---+---+
-|    ^B |   |               |
+|       |   |               |
 +---+   +   +   +   +---+   +
 |       |       |   |       |
 +---+   +---+---+   +   +---+
 |   |               |       |
 +   +---+   +---+   +---+   +
-|       |   |               |
+|       |   |            >2 |
 +---+   +---+   +   +---+---+
-|               |           |
-+   +   +   +---+   +   +---+
-|   |   |       |   |       |
-+   +---+   +---+   +   +---+
-|             a |   |       |
-+---+   +---+   +   +   +---+
-|       |   |   |   |       |
-+   +---+   +---+   +---+   +
-|v1                         |
-+---+---+---+   +---+---+   +
-|<1     |               |   |
+|<4             |           |
 +   +   +   +---+   +   +---+
 |   |   |       |   |       |
 +   +---+   +---+   +   +---+
 |               |   |       |
 +---+   +---+   +   +   +---+
-|    >3 |   |   |   |    >2 |
+|       |   |   |   |       |
++   +---+   +---+   +---+   +
+|                           |
++---+---+---+   +---+---+   +
+|    >A |               |   |
++   +   +   +---+   +   +---+
+|   |   |       |   |       |
++   +---+   +---+   +   +---+
+|             c |   |       |
++---+   +---+   +   +   +---+
+|       |   |   |   |    ^3 |
 +   +---+   +---+   +---+   +
 |                           |
 +---+---+---+   +---+---+   +
@@ -2740,60 +2740,60 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 7 5 3
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|    >G         |
+|               |
 +   +---+---+   +
 |       |       |
 +---+   +   +   +
 |           |   |
 +---+   +   +---+
-|       |       |
+|     G |       |
 +---+---+---+---+
 
 Layer 3
 +---+---+---+---+---+---+---+
-|       |   |    ^G |^B     |
+|       |   |    ^1 |^A     |
 +   +---+   +---+   +   +---+
 |                   |       |
 +---+   +---+   +---+   +   +
 |       |       |       |   |
 +---+   +   +---+   +---+   +
-|   |   |   |       |       |
+|   |   |   |<4     |       |
 +   +---+   +   +---+---+   +
 |                           |
 +---+---+---+   +---+   +   +
 |               |   |   |   |
 +   +   +---+   +   +   +   +
-|   |       |   |       |   |
+|   |       |   |    >2 |   |
 +   +---+   +   +---+---+   +
-|       |                   |
+|       |v4                 |
 +---+   +---+   +---+---+---+
-|    v3 |       |        ^1 |
+|       |       |           |
 +   +---+   +   +---+---+   +
-|           |               |
-+---+---+---+   +---+   +   +
-|<1             |   |   |   |
-+   +   +---+   +   +   +   +
-|   |       |   | a     |   |
-+   +---+   +   +---+---+   +
-|       |                   |
-+---+   +---+   +---+---+---+
-|^3     |       |           |
-+   +---+   +   +---+---+   +
-|           |               |
+|<3         |               |
 +---+---+---+   +---+   +   +
 |               |   |   |   |
 +   +   +---+   +   +   +   +
-|   |       |   |v2     |   |
+|   |       |   |    v3 |   |
++   +---+   +   +---+---+   +
+|       |                   |
++---+   +---+   +---+---+---+
+|       |       |           |
++   +---+   +   +---+---+   +
+|v2         |               |
++---+---+---+   +---+   +   +
+|               |   |   |   |
++   +   +---+   +   +   +   +
+|   |       |   | c     |   |
 +---+---+---+   +---+---+---+
 
 Layer 2
 +---+---+---+---+---+---+---+
-|   |           |       |   |
+|   |           |^G     |   |
 +   +---+---+   +   +---+   +
 |           |       |       |
 +   +---+---+---+   +---+   +
@@ -2805,21 +2805,21 @@ Layer 2
 +   +---+---+---+   +   +---+
 |                   |   |   |
 +   +   +   +---+   +---+   +
-|   |   |       |           |
+|   |   |       |        >C |
 +   +---+   +---+   +   +---+
 |           |   |   |       |
 +---+---+   +   +   +---+   +
-|       |   |   |       |   |
+|    ^1 |   |   |       |   |
 +---+   +   +   +   +   +---+
 |       |           |       |
 +   +---+---+---+   +   +---+
 |                   |   |   |
 +   +   +   +---+   +---+   +
-|   |   |       |        >A |
+|   |   |       |         b |
 +   +---+   +---+   +   +---+
 |           |   |   |       |
 +---+---+   +   +   +---+   +
-|     c |   |   |       |   |
+|       |   |   |       |   |
 +---+   +   +   +   +   +---+
 |       |           |       |
 +   +---+---+---+   +   +---+
@@ -2832,9 +2832,9 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+---+---+   +---+---+---+
 |       |       |   |       |
 +   +---+   +---+   +   +   +
-|           |^4         |   |
+|           |           |   |
 +---+---+   +   +---+---+   +
-|           |   |        v4 |
+|           |   |           |
 +   +---+   +   +---+   +---+
 |   |       |   |           |
 +   +   +   +---+   +   +---+
@@ -2846,13 +2846,13 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+   +---+   +---+---+---+
 |   |                       |
 +   +---+   +---+   +   +---+
-|<C     |   |       |       |
+|<B     |   |       |       |
 +---+   +---+---+---+   +---+
 |                           |
 +   +---+   +---+---+   +---+
 |       |           |   |   |
 +---+   +   +---+   +---+   +
-|       |       |           |
+|       |       |         a |
 +---+   +---+   +---+---+---+
 |   |                       |
 +   +---+   +---+   +   +---+
@@ -2862,19 +2862,19 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +   +---+   +---+---+   +---+
 |       |           |   |   |
 +---+   +   +---+   +---+   +
-|    >2 |       |         b |
+|       |       |           |
 +---+---+---+   +---+---+---+
 ### 7 5 -4974299476356079733
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|^G     |       |
-+   +   +   +---+
 |       |       |
++   +   +   +---+
+| G     |       |
 +---+   +   +---+
 |   |           |
 +   +   +---+   +
@@ -2994,127 +2994,127 @@ Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 ### 7 5 -5213600488623681716
 Teleports: >1 = pair 1, works when you walk in moving right (east).
            vA = one way: walk in moving down to land on a.
-           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden
-                layer step out the way the arrow points to come back down.
+           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,
+                 G is where you arrive: walk back into it, from either side, to come back down.
 
 Hidden garden layer (the gap at the top leads out into the garden)
 +---+---+   +---+
-|               |
-+---+   +   +---+
+|   |           |
++   +   +---+   +
 |       |       |
-+---+   +---+   +
-|            vG |
 +   +   +   +---+
-|   |   |       |
+|   |       |   |
++   +   +---+   +
+|   |         G |
 +---+---+---+---+
 
 Layer 3
 +---+---+---+---+---+---+---+
-|               |^2         |
-+   +---+---+   +   +---+   +
-|   |   |       |   |       |
-+   +   +   +   +   +---+   +
-|       |   |           |   |
-+---+   +   +---+---+---+   +
-|       |                   |
-+   +   +   +---+---+   +---+
-|   |   |   |               |
-+---+---+   +---+   +---+---+
-|           |   |   |       |
-+---+   +   +   +---+   +   +
-|^3     |               |   |
+|       |   |               |
++   +   +   +---+   +---+   +
+|   |           |   |       |
++   +   +---+   +---+   +---+
+|   |   |                   |
++   +   +---+   +   +   +---+
+|   |           |   |   |   |
++---+---+   +   +---+---+   +
+|           |               |
++   +   +---+   +   +---+   +
+|           |   |       |   |
++   +   +   +   +   +   +   +
+|   |   |   |   |   |   |   |
++   +   +---+   +---+   +---+
+|       |   |       | b     |
++---+   +   +   +   +---+---+
+|       |   |   |           |
 +   +---+   +   +---+   +---+
-|       |   |   |   |       |
-+   +---+   +---+   +---+---+
-|   |                       |
-+   +---+   +---+---+   +---+
-|       |                   |
-+---+---+   +---+   +---+---+
-|           |   |   |     b |
-+---+   +   +   +---+   +   +
-|       |               |   |
+|   |               |       |
++   +   +---+   +   +---+   +
+|           |   |       |   |
++   +   +   +   +   +   +   +
+|   |   |   |   |   |   |   |
++   +   +---+   +---+   +---+
+|       |   |       |vC     |
++---+   +   +   +   +---+---+
+|       |   |   |           |
 +   +---+   +   +---+   +---+
-|       |   |   |   |       |
-+   +---+   +---+   +---+---+
-|   |                       |
-+   +---+   +---+---+   +---+
-|vC     |                   |
-+---+---+   +---+   +---+---+
-|           |   |   |       |
-+---+   +   +   +---+   +   +
-|       |               |   |
+|   |               |       |
++   +   +---+   +   +---+   +
+|           |   |       |   |
++   +   +   +   +   +   +   +
+|   |   |   |   |   |   |   |
 +---+---+---+   +---+---+---+
 
 Layer 2
 +---+---+---+---+---+---+---+
-|    ^G |^2         |       |
-+---+   +   +---+   +   +   +
-|       |   |           |   |
-+   +---+   +   +---+   +   +
-|           |       |   |   |
-+   +   +   +---+   +---+---+
-|   |   |                   |
-+   +---+   +   +---+---+---+
-|       |   |               |
-+   +   +   +---+---+   +   +
+|           |               |
++   +---+   +   +   +---+---+
+|   |   |       |   |       |
++   +   +---+---+   +   +   +
+|   |               |   |   |
++   +   +---+---+   +   +   +
 |       |           |   |   |
-+---+   +   +   +---+   +   +
-|^1     |   |               |
-+   +---+   +---+   +---+---+
-|   |<4             | c     |
-+   +   +   +---+---+   +---+
-|       |       |           |
-+---+   +---+   +---+---+   +
-|   |   |   |           |   |
-+   +   +   +---+---+   +   +
-|       |           |   |   |
-+---+   +   +   +---+   +   +
-|    v3 |   |               |
-+   +---+   +---+   +---+---+
-|   |               |^A     |
-+   +   +   +---+---+   +---+
-|       |       |           |
-+---+   +---+   +---+---+   +
-|   |   |   |<1         |   |
-+   +   +   +---+---+   +   +
-|       |           |   |   |
-+---+   +   +   +---+   +   +
-|       |   |               |
++   +---+   +   +---+   +---+
+|   |       |               |
++---+---+   +   +---+   +---+
+|           |               |
++---+   +   +   +---+   +---+
+|    v2 |   |   |           |
++---+---+   +---+---+---+   +
+|                           |
++---+---+---+---+---+---+   +
+|                           |
++---+   +   +   +   +---+---+
+|    v3 |   |   |   | a     |
++---+---+   +   +---+   +---+
+|           |               |
++---+   +   +   +---+   +---+
+|    vB |   |   |           |
++---+---+   +---+---+---+   +
+|                           |
++---+---+---+---+---+---+   +
+|                           |
++---+   +   +   +   +---+---+
+|       |   |   |   |       |
++---+---+   +   +---+   +---+
+|           |               |
++---+   +   +   +---+   +---+
+|       |   |   |           |
 +---+---+---+   +---+---+---+
 
 Layer 1 (lowest: the entrance at the bottom, the Last Gate at the top)
 +---+---+---+   +---+---+---+
-|   |           |   |       |
-+   +---+   +   +   +---+   +
-|   |   |   |           |   |
-+   +   +   +   +   +---+   +
+|    ^A |   |           |   |
++---+   +   +   +---+   +   +
+|       |       |   |       |
++   +---+   +---+   +   +---+
+|                   |       |
++   +---+   +---+---+   +---+
+|vG     |                ^1 |
++---+---+   +   +---+---+   +
 |           |   |           |
-+---+   +   +---+   +   +---+
-|       |       |   |       |
-+   +---+   +   +   +---+---+
-|   |       |               |
-+   +   +   +---+   +---+   +
-|       |       |   |       |
-+   +---+   +   +   +   +---+
++   +---+---+   +---+   +---+
 |   |       |   |           |
-+   +---+   +---+---+---+   +
-|       |           |   |   |
-+---+   +   +---+   +   +---+
-|       |       |   |       |
-+---+   +---+---+   +   +---+
-|   |                   |   |
-+   +   +   +---+   +---+   +
-|       |       |   |     a |
-+   +---+   +   +   +   +---+
++   +   +---+   +---+---+   +
+|                           |
++---+   +---+   +   +---+---+
+|   |     c |   |   |^2     |
++   +---+   +   +---+   +---+
+|       |   |   |           |
++---+   +---+   +   +---+   +
+|                   |   |   |
++   +---+---+   +---+   +---+
+|   |       |   |        ^1 |
++   +   +---+   +---+---+   +
+|                           |
++---+   +---+   +   +---+---+
+|   |    ^4 |   |   |^3     |
++   +---+   +   +---+   +---+
+|v4     |   |   |           |
++---+   +---+   +   +---+   +
+|                   |   |   |
++   +---+---+   +---+   +---+
 |   |       |   |           |
-+   +---+   +---+---+---+   +
-|       |           |   |   |
-+---+   +   +---+   +   +---+
-|       |       |   |       |
-+---+   +---+---+   +   +---+
-|   |                >4 |   |
-+   +   +   +---+   +---+   +
-|       |       |   |    >B |
-+   +---+   +   +   +   +---+
-|   |       |   |           |
++   +   +---+   +---+---+   +
+|                           |
 +---+---+---+   +---+---+---+

@@ -19,7 +19,7 @@ Then open the address it prints (http://localhost:5173).
 - `npm run build` checks and builds the website files into `dist/`.
 - `npm run preview` serves the built files, as the website will.
 - `npm run map -- 8 4 3` prints every layer of a library (width 8, half-height 4, seed 3) with all its teleports, like `debugMaze` in the Java version. Leave out the seed for a random one.
-- `npm run check` checks that the libraries are still exactly the same as the Java version's.
+- `npm run check` checks that the libraries haven't changed by accident, against 24 saved in `scripts/reference.txt`. When a rule is changed on purpose, `npm run check -- --update` saves the new ones.
 
 ## In VS Code
 
@@ -33,13 +33,13 @@ The model knows nothing about drawing, so the 3D view and the controls can be ad
 - `src/lichtenberg/`: grows each maze's walls like a Lichtenberg figure (the branching pattern lightning leaves). `Lichtenberg.ts` is its one door in.
 - `src/model/`: Heaven's Library itself, with the layers, the teleports, the checks that every library is playable, and `Game.ts`, the one door the game talks to.
 - `src/debug/textMap.ts`: draws a whole library as text, for `npm run map` and `npm run check`.
-- `scripts/`: the command-line tools. `java-reference.txt` holds 24 libraries built by the Java version, for `npm run check`.
+- `scripts/`: the command-line tools. `reference.txt` holds 24 libraries for `npm run check`. They were first built by the Java version, to prove the port exact; since then the garden doorway has changed on purpose (you go down by walking back into its turn), so those libraries differ from Java's now.
 - `src/world.ts`: how the grid of cells becomes a building in metres (2 m cells, 3.2 m high shelves), shared by what you see and what you bump into.
 - `src/view/`: the 3D view (`LibraryView.ts`) and the textures, painted in code so there are no image files yet.
-- `src/controller/`: `Walker.ts` is the player's body (smooth walking that slides along the shelves), and `Controls.ts` handles the keyboard, the mouse and the pause menu.
+- `src/controller/`: `Walker.ts` is the player's body (smooth walking that slides along the shelves), `Explorer.ts` tells the model each time the body crosses into another cell and makes the teleport jumps, and `Controls.ts` handles the keyboard, the mouse and the pause menu.
 - `src/main.ts`: connects the model, the view and the controller, and runs the game loop.
 
-For now you walk the lowest layer only, without teleports, and the entrance and the Last Gate are closed. For testing, the address can choose the library: `http://localhost:5173/?width=8&height=4&seed=3`. On the dev server only, the browser console can reach the pieces as `heavens` (for example `heavens.walker.walk(1, 0, 2)` walks forward for two seconds).
+The whole library is built in 3D, each layer stacked above the last, so a teleport is only a jump of the camera: you land in the same spot of the far turn, turned to match. Walking out through the Last Gate ends the game; the garden exit turns you into a star (the gold star in the corner). For testing, the address can choose the library: `http://localhost:5173/?width=8&height=4&seed=3`. On the dev server only, the browser console can reach the pieces as `heavens` (for example `heavens.walker.walk(1, 0, 2)` walks forward for two seconds).
 
 Playing captures the mouse. Press Esc to free it: the pause menu opens, with Continue and Return to start. Some browsers built into other apps can't capture the mouse at all, so play in Edge or Chrome.
 

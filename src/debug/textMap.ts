@@ -25,8 +25,8 @@ export function drawLibraryMap(map: LibraryMap): string {
   const lines = [
     "Teleports: >1 = pair 1, works when you walk in moving right (east).",
     "           vA = one way: walk in moving down to land on a.",
-    "           vG = the doorway to the hidden garden: walk in moving down to go up, and on the garden",
-    "                layer step out the way the arrow points to come back down.",
+    "           vG = the doorway to the hidden garden: walk in moving down to go up. On the garden layer,",
+    "                 G is where you arrive: walk back into it, from either side, to come back down.",
   ];
   for (let layer = map.layerCount() - 1; layer >= 0; layer--) {
     lines.push("", title(map, layer));

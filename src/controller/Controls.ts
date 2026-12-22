@@ -28,9 +28,12 @@ export class Controls {
   private readonly continueButton: HTMLButtonElement;
   private readonly restartButton: HTMLButtonElement;
   private readonly menuNote: HTMLElement;
+  private readonly menuTitle: HTMLElement;
+  private readonly menuText: HTMLElement;
   private readonly listener: ControlsListener;
   private readonly held = new Set<string>(); // the walking keys being held down now
   private started = false;
+  private ended = false; // the Last Gate was reached: only "enter again" is left
 
   constructor(canvas: HTMLCanvasElement, listener: ControlsListener) {
     this.canvas = canvas;
@@ -39,9 +42,12 @@ export class Controls {
     this.continueButton = element("continue") as HTMLButtonElement;
     this.restartButton = element("restart") as HTMLButtonElement;
     this.menuNote = element("menu-note");
+    this.menuTitle = element("menu-title");
+    this.menuText = element("menu-text");
 
     this.continueButton.addEventListener("click", () => this.play());
     this.restartButton.addEventListener("click", () => {
+      this.ended = false;
       this.listener.returnToStart();
       this.play();
     });
@@ -112,13 +118,31 @@ export class Controls {
       : "This browser won't let the game use the mouse here. Try opening the game in its own tab.";
   }
 
+  /** The game is over: frees the mouse and shows the ending in the menu, with a way to enter again. */
+  showEnding(title: string, text: string): void {
+    this.ended = true;
+    this.menuTitle.textContent = title;
+    this.menuText.textContent = text;
+    if (this.isPlaying()) {
+      document.exitPointerLock(); // the menu then opens by itself, as after Esc
+    } else {
+      this.showMenu(true);
+    }
+  }
+
   private showMenu(open: boolean): void {
     if (open) {
       this.held.clear(); // nothing keeps walking while the menu is open
     }
+    if (!this.ended) {
+      this.menuTitle.textContent = "Heaven's Library";
+      this.menuText.textContent = "Find the Last Gate.";
+    }
     this.menu.hidden = !open;
     this.continueButton.textContent = this.started ? "Continue" : "Enter the library";
+    this.continueButton.hidden = this.ended;
     this.restartButton.hidden = !this.started;
+    this.restartButton.textContent = this.ended ? "Enter the library again" : "Return to start";
   }
 }
 

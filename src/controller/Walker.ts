@@ -18,6 +18,7 @@ const MAX_PITCH = (85 * Math.PI) / 180;
 const MAX_STEP_SECONDS = 1 / 60;
 
 export class Walker implements Viewpoint {
+  layer = 0;
   x = 0;
   z = 0;
   yaw = 0;
@@ -30,8 +31,9 @@ export class Walker implements Viewpoint {
   }
 
   /** Puts the player in the middle of a cell, facing north and looking straight ahead. */
-  placeAt(cell: Position): void {
+  placeAt(layer: number, cell: Position): void {
     const centre = cellCentre(cell);
+    this.layer = layer;
     this.x = centre.x;
     this.z = centre.z;
     this.yaw = 0;
@@ -107,4 +109,23 @@ export class Walker implements Viewpoint {
     this.x = nearest.x;
     this.z = nearest.z;
   }
+}
+
+/**
+ * Moves the walker from one cell to another as if nothing happened: the same spot inside the cell, and turned by
+ * the same quarter turns as the cell is. If the two cells and their surroundings look alike, so does the view.
+ */
+export function jump(walker: Walker, from: Position, toLayer: number, to: Position, quarterTurns: number): void {
+  const start = cellCentre(from);
+  const end = cellCentre(to);
+  let offsetX = walker.x - start.x;
+  let offsetZ = walker.z - start.z;
+  for (let i = 0; i < quarterTurns; i++) {
+    // A quarter turn clockwise, seen from above (x to the right, z down): north (0, -1) becomes east (1, 0).
+    [offsetX, offsetZ] = [-offsetZ, offsetX];
+  }
+  walker.layer = toLayer;
+  walker.x = end.x + offsetX;
+  walker.z = end.z + offsetZ;
+  walker.yaw -= (quarterTurns * Math.PI) / 2; // yaw grows turning left, so turning right takes it away
 }

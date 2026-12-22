@@ -23,7 +23,30 @@
         place-items: center;
         background: rgba(30, 22, 14, 0.55);
       }
+      #star {
+        position: fixed;
+        top: 0.8rem;
+        left: 1rem;
+        font-size: 2.2rem;
+        color: #f4c64a;
+        text-shadow: 0 0 0.6rem rgba(255, 220, 120, 0.9);
+      }
+      #message {
+        position: fixed;
+        left: 50%;
+        bottom: 2.5rem;
+        transform: translateX(-50%);
+        max-width: 80vw;
+        padding: 0.7rem 1.2rem;
+        background: rgba(30, 22, 14, 0.75);
+        color: #f6f2ea;
+        border-radius: 4px;
+        font-size: 1.1rem;
+        text-align: center;
+      }
       #menu[hidden],
+      #star[hidden],
+      #message[hidden],
       button[hidden] {
         display: none;
       }
@@ -100,10 +123,12 @@
   </head>
   <body>
     <div id="game"></div>
+    <div id="star" title="You found the hidden garden" hidden>&#9733;</div>
+    <div id="message" hidden></div>
     <div id="menu">
       <div class="panel">
-        <h1>Heaven's Library</h1>
-        <p class="tagline">Find the Last Gate.</p>
+        <h1 id="menu-title">Heaven's Library</h1>
+        <p id="menu-text" class="tagline">Find the Last Gate.</p>
         <dl>
           <dt>W A S D or arrows</dt>
           <dd>Walk</dd>

@@ -10,6 +10,14 @@ import { Position } from "./Position.ts";
  */
 export type Opening = "ENTRANCE" | "LAST_GATE" | "GARDEN_EXIT";
 
+/** What the 3D view and the walker may read of a layer: its size, its walls and its openings. */
+export interface LayerShape {
+  readonly width: number;
+  readonly height: number;
+  hasWall(cell: Position, direction: Direction): boolean;
+  opening(cell: Position, direction: Direction): Opening | null;
+}
+
 /**
  * One layer of Heaven's Library: a 2D grid of cells with walls, and openings in its outer wall.
  * It never changes after it's built.
@@ -26,7 +34,7 @@ export type Opening = "ENTRANCE" | "LAST_GATE" | "GARDEN_EXIT";
  * Every seam between two bands is the bottom half's own wrap-around seam, so from above the bottom half
  * seems to repeat forever. The small garden layer is one ordinary maze.
  */
-export class Layer {
+export class Layer implements LayerShape {
   readonly width: number;
   readonly height: number;
   private readonly eastWalls: boolean[][]; // height x (width - 1)

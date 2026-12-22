@@ -10,4 +10,5 @@ declare const process: {
 
 declare module "node:fs" {
   export function readFileSync(path: URL | string, encoding: "utf8"): string;
+  export function writeFileSync(path: URL | string, text: string): void;
 }

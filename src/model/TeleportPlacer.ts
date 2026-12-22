@@ -138,7 +138,8 @@ export class TeleportPlacer {
     }
     const [source, landing] = options[this.random.nextInt(options.length)];
     this.deadEnds++;
-    this.teleports.push({ from: source.cell, trigger: source.in, to: landing.cell, kind: "DEAD_END", number: this.deadEnds });
+    this.teleports.push({ from: source.cell, trigger: source.in, to: landing.cell, arrival: landing.in, kind: "DEAD_END",
+      number: this.deadEnds });
     this.take(source);
     this.take(landing);
     return true;
@@ -146,8 +147,9 @@ export class TeleportPlacer {
 
   /**
    * The one doorway to the hidden garden, working both ways. Walking into a turn that leads into a dead end,
-   * in the top half of a main layer, takes you up to a turn in the garden layer. Stepping back out of that turn
-   * the way you came takes you back down, to the cell you left from.
+   * in the top half of a main layer, takes you up to a turn in the garden layer. Walking back into that turn,
+   * from either side, takes you back down, into the turn you came up from. Both ways you're walking into a turn,
+   * facing its wall, which looks the same on both layers: that's what keeps the jump from being seen.
    */
   private placeGardenDoor(fromLayer: number, garden: number): boolean {
     const options: [Turn, Turn][] = [];
@@ -166,11 +168,29 @@ export class TeleportPlacer {
       return false;
     }
     const [source, landing] = options[this.random.nextInt(options.length)];
-    this.teleports.push({ from: source.cell, trigger: source.in, to: landing.cell, kind: "GARDEN_UP", number: 1 });
     this.teleports.push({
-      from: landing.before(),
-      trigger: landing.in.opposite(),
-      to: source.before(),
+      from: source.cell,
+      trigger: source.in,
+      to: landing.cell,
+      arrival: landing.in,
+      kind: "GARDEN_UP",
+      number: 1,
+    });
+    // Down, from the side you arrived from: as if walking into the turn down below from its way in.
+    this.teleports.push({
+      from: landing.cell,
+      trigger: landing.in,
+      to: source.cell,
+      arrival: source.in,
+      kind: "GARDEN_DOWN",
+      number: 1,
+    });
+    // Down, from the other side: as if coming out of the dead end down below.
+    this.teleports.push({
+      from: landing.cell,
+      trigger: landing.out.opposite(),
+      to: source.cell,
+      arrival: source.out.opposite(),
       kind: "GARDEN_DOWN",
       number: 1,
     });
@@ -193,8 +213,8 @@ export class TeleportPlacer {
       if (matches.length > 0) {
         const second = matches[this.random.nextInt(matches.length)];
         this.pairs++;
-        this.teleports.push({ from: first.cell, trigger: first.in, to: second.cell, kind: "PAIR", number: this.pairs });
-        this.teleports.push({ from: second.cell, trigger: second.in, to: first.cell, kind: "PAIR", number: this.pairs });
+        this.teleports.push({ from: first.cell, trigger: first.in, to: second.cell, arrival: second.in, kind: "PAIR", number: this.pairs });
+        this.teleports.push({ from: second.cell, trigger: second.in, to: first.cell, arrival: first.in, kind: "PAIR", number: this.pairs });
         this.take(first);
         this.take(second);
         return;
