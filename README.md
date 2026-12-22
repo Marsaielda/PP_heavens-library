@@ -18,7 +18,22 @@ Then open the address it prints (http://localhost:5173).
 - `npm run typecheck` checks the TypeScript without building.
 - `npm run build` checks and builds the website files into `dist/`.
 - `npm run preview` serves the built files, as the website will.
+- `npm run map -- 8 4 3` prints every layer of a library (width 8, half-height 4, seed 3) with all its teleports, like `debugMaze` in the Java version. Leave out the seed for a random one.
+- `npm run check` checks that the libraries are still exactly the same as the Java version's.
 
 ## In VS Code
 
 Open this folder. VS Code offers the recommended extension (Prettier, which formats the code on save). Press **F5** ("Play in Edge") to start the dev server and open the game with the debugger attached, so breakpoints in the `.ts` files work.
+
+## How the code is organised
+
+The model knows nothing about drawing, so the 3D view and the controls can be added, or swapped, without touching it.
+
+- `src/random/JavaRandom.ts`: an exact copy of Java's random numbers, so the same seed gives exactly the same library as the Java version.
+- `src/lichtenberg/`: grows each maze's walls like a Lichtenberg figure (the branching pattern lightning leaves). `Lichtenberg.ts` is its one door in.
+- `src/model/`: Heaven's Library itself, with the layers, the teleports, the checks that every library is playable, and `Game.ts`, the one door the game talks to.
+- `src/debug/textMap.ts`: draws a whole library as text, for `npm run map` and `npm run check`.
+- `scripts/`: the command-line tools. `java-reference.txt` holds 24 libraries built by the Java version, for `npm run check`.
+- `src/main.ts`: for now only a test scene showing that Three.js works. The first-person view comes next.
+
+Sizes that a game is likely to use build quickly: a 10x4 library takes about 5 ms, and 20x8 about 30 ms. The biggest sizes are slower: 30x12 takes about 0.1 s, and up to a second at worst.

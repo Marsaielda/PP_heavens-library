@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "map": "node scripts/map.ts",
+    "check": "node scripts/check.ts"
   },
   "dependencies": {
     "three": "^0.188.0"
