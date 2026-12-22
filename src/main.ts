@@ -5,27 +5,39 @@
  * - the controller turns keys and mouse into smooth movement (Controls and Walker), and tells the model each
  *   time the player steps into another cell (Explorer).
  *
- * The address can choose the library, for testing: ?width=10&height=4&seed=3
+ * Normally you get this week's library (see weekly.ts). For testing, the address can choose another one:
+ * ?week=2026-12-14 for another week's, or ?width=10&height=4&seed=3 for any library. The star is only saved
+ * for this week's library.
  */
 import { Controls } from "./controller/Controls.ts";
 import { Explorer } from "./controller/Explorer.ts";
 import { Walker } from "./controller/Walker.ts";
 import { Game, type MoveResult } from "./model/Game.ts";
 import { LibraryView } from "./view/LibraryView.ts";
+import { hasStar, saveStar, weekName, weekOf, weeklySeed } from "./weekly.ts";
 
 const params = new URLSearchParams(window.location.search);
 const width = Number(params.get("width") ?? 10);
 const height = Number(params.get("height") ?? 4);
-const seed = params.has("seed") ? BigInt(params.get("seed")!) : Game.randomSeed();
+const thisWeek = weekOf(new Date());
+const week = params.get("week") ?? thisWeek;
+const seed = params.has("seed") ? BigInt(params.get("seed")!) : weeklySeed(week);
+// Only this week's own library counts for the star.
+const isThisWeeksLibrary = !params.has("seed") && !params.has("width") && !params.has("height") && week === thisWeek;
 
 const game = Game.create(width, height, seed);
 const view = new LibraryView(document.getElementById("game")!);
 const walker = new Walker();
 view.showLibrary(Array.from({ length: game.layerCount() }, (_, layer) => game.layerShape(layer)));
-document.getElementById("seed")!.textContent = `Library ${width}x${height}, seed ${seed}`;
+document.getElementById("seed")!.textContent = params.has("seed")
+  ? `Test library ${width}x${height}, seed ${seed}`
+  : `The library of the week of ${weekName(week)}. A new one opens every Monday.`;
 
 const message = document.getElementById("message")!;
 const star = document.getElementById("star")!;
+// Found earlier this week: you stay a star until Monday, when the new library opens.
+let isStar = isThisWeeksLibrary && hasStar(thisWeek);
+star.hidden = !isStar;
 let messageTimer = 0;
 function showMessage(text: string): void {
   message.textContent = text;
@@ -40,12 +52,20 @@ const explorer = new Explorer(game, walker, (result: MoveResult) => {
       showMessage("That's the entrance you came in through.");
       break;
     case "FOUND_GARDEN":
+      if (isStar) {
+        showMessage("The hidden garden under the glass dome. You are already a star this week.");
+        break;
+      }
+      isStar = true;
       star.hidden = false;
-      showMessage("You found the hidden garden under the glass dome! You are now a star.");
+      if (isThisWeeksLibrary) {
+        saveStar(thisWeek);
+      }
+      showMessage("You found the hidden garden under the glass dome! You are now a star until Monday.");
       break;
     case "REACHED_GOAL":
       message.hidden = true;
-      controls.showEnding("You reached the Last Gate!", game.state().isStar ? "And you are a star." : "");
+      controls.showEnding("You reached the Last Gate!", isStar ? "And you are a star." : "");
       break;
   }
 });

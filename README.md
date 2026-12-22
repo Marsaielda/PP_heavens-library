@@ -4,6 +4,16 @@ A first-person maze game that runs in the browser: an endless library of bookshe
 
 It is a TypeScript and Three.js rewrite of the terminal prototype [MazeMaker](https://github.com/Marsaielda/MazeMaker), which is kept as the reference for the maze rules.
 
+Play it at https://marsaielda.github.io/PP_heavens-library/
+
+## The weekly library
+
+Every Monday at 00:00 UTC a new library opens, the same for everyone. Its seed is worked out from the date that week starts (`src/weekly.ts`), so no server is needed and nothing is updated by hand. The browser remembers whether you found this week's star, in `localStorage` (much like a cookie); that is the only thing the game saves.
+
+## Publishing
+
+`.github/workflows/pages.yml` builds the game on every push to `main` (after `npm run check`) and publishes it on GitHub Pages. In the repository's Settings, under Pages, "Source" must be set to "GitHub Actions". Each run shows in the Actions tab.
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) (the LTS version).
@@ -37,9 +47,10 @@ The model knows nothing about drawing, so the 3D view and the controls can be ad
 - `src/world.ts`: how the grid of cells becomes a building in metres (2 m cells, 3.2 m high shelves), shared by what you see and what you bump into.
 - `src/view/`: the 3D view (`LibraryView.ts`) and the textures, painted in code so there are no image files yet.
 - `src/controller/`: `Walker.ts` is the player's body (smooth walking that slides along the shelves), `Explorer.ts` tells the model each time the body crosses into another cell and makes the teleport jumps, and `Controls.ts` handles the keyboard, the mouse and the pause menu.
+- `src/weekly.ts`: this week's seed, and remembering this week's star.
 - `src/main.ts`: connects the model, the view and the controller, and runs the game loop.
 
-The whole library is built in 3D, each layer stacked above the last, so a teleport is only a jump of the camera: you land in the same spot of the far turn, turned to match. Walking out through the Last Gate ends the game; the garden exit turns you into a star (the gold star in the corner). For testing, the address can choose the library: `http://localhost:5173/?width=8&height=4&seed=3`. On the dev server only, the browser console can reach the pieces as `heavens` (for example `heavens.walker.walk(1, 0, 2)` walks forward for two seconds).
+The whole library is built in 3D, each layer stacked above the last, so a teleport is only a jump of the camera: you land in the same spot of the far turn, turned to match. Walking out through the Last Gate ends the game; the garden exit turns you into a star (the gold star in the corner). For testing, the address can choose another library: `?week=2026-12-14` for another week's, or `?width=8&height=4&seed=3` for any library. The star is only saved for this week's own library. On the dev server only, the browser console can reach the pieces as `heavens` (for example `heavens.walker.walk(1, 0, 2)` walks forward for two seconds).
 
 Playing captures the mouse. Press Esc to free it: the pause menu opens, with Continue and Return to start. Some browsers built into other apps can't capture the mouse at all, so play in Edge or Chrome.
 
