@@ -5,11 +5,119 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Heaven's Library</title>
     <style>
-      html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
-      canvas { display: block; }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #ece6da;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      #game canvas {
+        display: block;
+      }
+      #menu {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(30, 22, 14, 0.55);
+      }
+      #menu[hidden],
+      button[hidden] {
+        display: none;
+      }
+      .panel {
+        width: min(26rem, 88vw);
+        padding: 2rem 2.2rem;
+        background: #f6f2ea;
+        border: 1px solid #c9bfae;
+        border-radius: 6px;
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.35);
+        color: #2e2418;
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 0.3rem;
+        font-weight: normal;
+        letter-spacing: 0.05em;
+      }
+      .tagline {
+        margin: 0 0 1.4rem;
+        font-style: italic;
+        color: #6b5a44;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.35rem 1rem;
+        margin: 0 0 1.6rem;
+        text-align: left;
+      }
+      dt {
+        font-weight: bold;
+      }
+      dd {
+        margin: 0;
+      }
+      button {
+        display: block;
+        width: 100%;
+        margin-top: 0.6rem;
+        padding: 0.7rem;
+        font: inherit;
+        font-size: 1.05rem;
+        color: #f6f2ea;
+        background: #4a2f1a;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        background: #6b4423;
+      }
+      button.secondary {
+        color: #4a2f1a;
+        background: transparent;
+        border: 1px solid #4a2f1a;
+      }
+      button.secondary:hover,
+      button.secondary:focus-visible {
+        background: #eadfcd;
+      }
+      #menu-note {
+        min-height: 1.2em;
+        margin: 0.8rem 0 0;
+        color: #8a3324;
+      }
+      #seed {
+        margin: 0.4rem 0 0;
+        font-size: 0.8rem;
+        color: #8c7c66;
+      }
     </style>
   </head>
   <body>
+    <div id="game"></div>
+    <div id="menu">
+      <div class="panel">
+        <h1>Heaven's Library</h1>
+        <p class="tagline">Find the Last Gate.</p>
+        <dl>
+          <dt>W A S D or arrows</dt>
+          <dd>Walk</dd>
+          <dt>Mouse</dt>
+          <dd>Look around</dd>
+          <dt>Esc</dt>
+          <dd>Pause and free the mouse</dd>
+        </dl>
+        <button id="continue">Enter the library</button>
+        <button id="restart" class="secondary">Return to start</button>
+        <p id="menu-note"></p>
+        <p id="seed"></p>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

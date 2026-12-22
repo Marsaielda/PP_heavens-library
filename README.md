@@ -34,6 +34,13 @@ The model knows nothing about drawing, so the 3D view and the controls can be ad
 - `src/model/`: Heaven's Library itself, with the layers, the teleports, the checks that every library is playable, and `Game.ts`, the one door the game talks to.
 - `src/debug/textMap.ts`: draws a whole library as text, for `npm run map` and `npm run check`.
 - `scripts/`: the command-line tools. `java-reference.txt` holds 24 libraries built by the Java version, for `npm run check`.
-- `src/main.ts`: for now only a test scene showing that Three.js works. The first-person view comes next.
+- `src/world.ts`: how the grid of cells becomes a building in metres (2 m cells, 3.2 m high shelves), shared by what you see and what you bump into.
+- `src/view/`: the 3D view (`LibraryView.ts`) and the textures, painted in code so there are no image files yet.
+- `src/controller/`: `Walker.ts` is the player's body (smooth walking that slides along the shelves), and `Controls.ts` handles the keyboard, the mouse and the pause menu.
+- `src/main.ts`: connects the model, the view and the controller, and runs the game loop.
+
+For now you walk the lowest layer only, without teleports, and the entrance and the Last Gate are closed. For testing, the address can choose the library: `http://localhost:5173/?width=8&height=4&seed=3`. On the dev server only, the browser console can reach the pieces as `heavens` (for example `heavens.walker.walk(1, 0, 2)` walks forward for two seconds).
+
+Playing captures the mouse. Press Esc to free it: the pause menu opens, with Continue and Return to start. Some browsers built into other apps can't capture the mouse at all, so play in Edge or Chrome.
 
 Sizes that a game is likely to use build quickly: a 10x4 library takes about 5 ms, and 20x8 about 30 ms. The biggest sizes are slower: 30x12 takes about 0.1 s, and up to a second at worst.

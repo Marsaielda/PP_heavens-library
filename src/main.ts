@@ -1,51 +1,54 @@
-// A first test scene, only to prove that Three.js, TypeScript and Vite work
-// together. It is replaced once the maze has been ported.
-import * as THREE from "three";
+/**
+ * Starts the game and connects the pieces (MVC):
+ * - the model (Game) knows the maze and where the player is in it;
+ * - the view (LibraryView) draws it in 3D;
+ * - the controller (Controls and Walker) turns keys and mouse into smooth movement.
+ *
+ * For now the game is one layer: the lowest one, without teleports, with the entrance and the Last Gate closed.
+ * The address can choose the library, for testing: ?width=10&height=4&seed=3
+ */
+import { Controls } from "./controller/Controls.ts";
+import { Walker } from "./controller/Walker.ts";
+import { Game } from "./model/Game.ts";
+import { LibraryView } from "./view/LibraryView.ts";
+import { layerSolids } from "./world.ts";
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(window.devicePixelRatio);
-renderer.setSize(window.innerWidth, window.innerHeight);
-document.body.appendChild(renderer.domElement);
+const params = new URLSearchParams(window.location.search);
+const width = Number(params.get("width") ?? 10);
+const height = Number(params.get("height") ?? 4);
+const seed = params.has("seed") ? BigInt(params.get("seed")!) : Game.randomSeed();
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf4f1ea);
+const game = Game.create(width, height, seed);
+const view = new LibraryView(document.getElementById("game")!);
+const walker = new Walker();
 
-// field of view in degrees, aspect ratio, nearest and farthest visible distance
-const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 100);
+const state = game.state();
+const solids = layerSolids(state);
+view.showLayer(state);
+walker.setSolids([...solids.shelvesAlongX, ...solids.shelvesAlongZ, ...solids.posts]);
+walker.placeAt(state.playerPosition);
+document.getElementById("seed")!.textContent = `Library ${width}x${height}, seed ${seed}`;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 2));
-const sun = new THREE.DirectionalLight(0xffffff, 1.5);
-sun.position.set(3, 6, 2);
-scene.add(sun);
+const controls = new Controls(view.canvas, {
+  look: (mouseX, mouseY) => walker.look(mouseX, mouseY),
+  returnToStart: () => walker.placeAt(game.state().playerPosition),
+});
 
-// White marble floor: a flat plane, turned to lie down.
-const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(12, 12),
-  new THREE.MeshStandardMaterial({ color: 0xf2f0eb, roughness: 0.35 }),
-);
-floor.rotation.x = -Math.PI / 2;
-scene.add(floor);
-
-// A ring of plain brown boxes standing in for bookshelves.
-const shelfMaterial = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.8 });
-for (let i = 0; i < 6; i++) {
-  const shelf = new THREE.Mesh(new THREE.BoxGeometry(2, 2.5, 0.4), shelfMaterial);
-  const angle = (i / 6) * Math.PI * 2;
-  shelf.position.set(Math.cos(angle) * 4, 1.25, Math.sin(angle) * 4);
-  shelf.lookAt(0, 1.25, 0);
-  scene.add(shelf);
+// Called by the browser before every screen refresh, with the time in milliseconds.
+let lastTime = performance.now();
+function frame(time: number): void {
+  const seconds = Math.min((time - lastTime) / 1000, 0.25); // after a long pause, don't jump far
+  lastTime = time;
+  if (controls.isPlaying()) {
+    walker.walk(controls.forward(), controls.right(), seconds);
+  }
+  view.render(walker);
+  requestAnimationFrame(frame);
 }
+requestAnimationFrame(frame);
 
-window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-// Called by the browser before every screen refresh: slowly circle the room.
-renderer.setAnimationLoop((timeMs: number) => {
-  const t = timeMs / 4000;
-  camera.position.set(Math.cos(t) * 2, 1.6, Math.sin(t) * 2);
-  camera.lookAt(0, 1.4, 0);
-  renderer.render(scene, camera);
-});
+// Only on the local dev server (npm run dev), never on the website: lets the browser console reach the pieces,
+// for example heavens.walker.walk(1, 0, 2) walks forward for two seconds.
+if (import.meta.env.DEV) {
+  Object.assign(window, { heavens: { game, view, walker, controls } });
+}
