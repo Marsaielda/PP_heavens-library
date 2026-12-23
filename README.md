@@ -46,7 +46,7 @@ The model knows nothing about drawing, so the 3D view and the controls can be ad
 - `scripts/`: the command-line tools. `reference.txt` holds 24 libraries for `npm run check`. They were first built by the Java version, to prove the port exact; since then the garden doorway has changed on purpose (you go down by walking back into its turn), so those libraries differ from Java's now.
 - `src/world.ts`: how the grid of cells becomes a building in metres (2 m cells, 3.2 m high shelves), shared by what you see and what you bump into.
 - `src/view/`: the 3D view (`LibraryView.ts`) and the textures, painted in code so there are no image files yet.
-- `src/controller/`: `Walker.ts` is the player's body (smooth walking that slides along the shelves), `Explorer.ts` tells the model each time the body crosses into another cell and makes the teleport jumps, and `Controls.ts` handles the keyboard, the mouse and the pause menu.
+- `src/controller/`: `Walker.ts` is the player's body (smooth walking at 3 m/s, or running at 5.5 m/s with Shift, sliding along the shelves), `Explorer.ts` tells the model each time the body crosses into another cell and makes the teleport jumps, and `Controls.ts` handles the keyboard, the mouse and the pause menu.
 - `src/weekly.ts`: this week's seed, and remembering this week's star.
 - `src/main.ts`: connects the model, the view and the controller, and runs the game loop.
 

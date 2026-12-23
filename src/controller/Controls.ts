@@ -13,7 +13,9 @@ const FORWARD = ["KeyW", "ArrowUp"];
 const BACK = ["KeyS", "ArrowDown"];
 const LEFT = ["KeyA", "ArrowLeft"];
 const RIGHT = ["KeyD", "ArrowRight"];
-const WALK_KEYS = [...FORWARD, ...BACK, ...LEFT, ...RIGHT];
+/** Held down while walking, to run. */
+const RUN = ["ShiftLeft", "ShiftRight"];
+const GAME_KEYS = [...FORWARD, ...BACK, ...LEFT, ...RIGHT, ...RUN];
 
 export interface ControlsListener {
   /** The mouse moved this many pixels while playing. */
@@ -31,7 +33,7 @@ export class Controls {
   private readonly menuTitle: HTMLElement;
   private readonly menuText: HTMLElement;
   private readonly listener: ControlsListener;
-  private readonly held = new Set<string>(); // the walking keys being held down now
+  private readonly held = new Set<string>(); // the game's keys being held down now
   private started = false;
   private ended = false; // the Last Gate was reached: only "enter again" is left
 
@@ -69,7 +71,7 @@ export class Controls {
       }
     });
     document.addEventListener("keydown", (event) => {
-      if (this.isPlaying() && WALK_KEYS.includes(event.code)) {
+      if (this.isPlaying() && GAME_KEYS.includes(event.code)) {
         this.held.add(event.code);
         event.preventDefault(); // stops the arrow keys from scrolling the page around the game
       }
@@ -92,6 +94,11 @@ export class Controls {
   /** -1, 0 or 1: left, still or right. */
   right(): number {
     return this.anyHeld(RIGHT) - this.anyHeld(LEFT);
+  }
+
+  /** True while Shift is held. */
+  running(): boolean {
+    return this.anyHeld(RUN) === 1;
   }
 
   private anyHeld(keys: string[]): number {

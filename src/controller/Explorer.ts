@@ -7,6 +7,9 @@ import { Direction, type Game, type MoveResult } from "../model/Game.ts";
 import { allBoxes, type Box, cellAt, layerSolids } from "../world.ts";
 import { jump, type Walker } from "./Walker.ts";
 
+/** Each step is short enough that even running (5.5 m/s) it covers far less than a cell (2 m). */
+const MAX_STEP_SECONDS = 1 / 30;
+
 export class Explorer {
   private readonly game: Game;
   private readonly walker: Walker;
@@ -35,12 +38,23 @@ export class Explorer {
     this.reportedOpening = null;
   }
 
-  /** Walks for a number of seconds (see Walker.walk), then tells the model about any cell that was entered. */
-  update(forward: number, right: number, seconds: number): void {
-    if (this.game.isWon()) {
-      return;
+  /**
+   * Walks or runs for a number of seconds (see Walker.walk), telling the model about each cell that's entered.
+   * A slow frame is split into short steps, so that even running, the walker is checked at every cell it
+   * crosses, and a teleport happens right at the edge of its turn.
+   */
+  update(forward: number, right: number, seconds: number, running = false): void {
+    let remaining = seconds;
+    while (remaining > 0 && !this.game.isWon()) {
+      const step = Math.min(remaining, MAX_STEP_SECONDS);
+      this.walker.walk(forward, right, step, running);
+      this.checkCell();
+      remaining -= step;
     }
-    this.walker.walk(forward, right, seconds);
+  }
+
+  /** If the walker has crossed into a neighbouring cell, that's a step for the model. */
+  private checkCell(): void {
     const state = this.game.state();
     const here = state.playerPosition;
     const now = cellAt(this.walker.x, this.walker.z);

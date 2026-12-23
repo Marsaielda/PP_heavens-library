@@ -81,7 +81,7 @@ function frame(time: number): void {
   const seconds = Math.min((time - lastTime) / 1000, 0.25); // after a long pause, don't jump far
   lastTime = time;
   if (controls.isPlaying()) {
-    explorer.update(controls.forward(), controls.right(), seconds);
+    explorer.update(controls.forward(), controls.right(), seconds, controls.running());
   }
   view.render(walker);
   requestAnimationFrame(frame);

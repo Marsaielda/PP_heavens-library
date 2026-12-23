@@ -6,8 +6,9 @@ import type { Position } from "../model/Game.ts";
 import type { Viewpoint } from "../view/LibraryView.ts";
 import { type Box, cellCentre } from "../world.ts";
 
-/** How fast the player walks, in metres per second. */
+/** How fast the player walks, and runs (holding Shift), in metres per second. */
 const WALK_SPEED = 3;
+const RUN_SPEED = 5.5;
 /** How far the player's body reaches from its centre: they can't get closer than this to a shelf. */
 const BODY_RADIUS = 0.3;
 /** Radians turned per pixel the mouse moves. */
@@ -47,10 +48,10 @@ export class Walker implements Viewpoint {
   }
 
   /**
-   * Walks for a number of seconds. forward and right are -1, 0 or 1 (1 = forward or right); walking diagonally
-   * isn't faster than walking straight.
+   * Walks, or runs, for a number of seconds. forward and right are -1, 0 or 1 (1 = forward or right); walking
+   * diagonally isn't faster than walking straight.
    */
-  walk(forward: number, right: number, seconds: number): void {
+  walk(forward: number, right: number, seconds: number, running = false): void {
     const length = Math.hypot(forward, right);
     if (length === 0) {
       return;
@@ -60,11 +61,12 @@ export class Walker implements Viewpoint {
     const cos = Math.cos(this.yaw);
     const dirX = (-sin * forward + cos * right) / length;
     const dirZ = (-cos * forward - sin * right) / length;
+    const speed = running ? RUN_SPEED : WALK_SPEED;
     let remaining = seconds;
     while (remaining > 0) {
       const step = Math.min(remaining, MAX_STEP_SECONDS);
-      this.x += dirX * WALK_SPEED * step;
-      this.z += dirZ * WALK_SPEED * step;
+      this.x += dirX * speed * step;
+      this.z += dirZ * speed * step;
       this.pushOutOfSolids();
       remaining -= step;
     }
