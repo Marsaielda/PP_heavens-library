@@ -70,9 +70,19 @@ const explorer = new Explorer(game, walker, (result: MoveResult) => {
   }
 });
 
+// While the menu is open nothing moves, so the picture is drawn only once, and the visitor's graphics card can
+// rest (the game may sit in a portfolio page while people read the text below it).
+let needsDrawing = true;
+const drawAgain = () => (needsDrawing = true);
+window.addEventListener("resize", drawAgain); // a new size clears the picture
+
 const controls = new Controls(view.canvas, {
   look: (mouseX, mouseY) => walker.look(mouseX, mouseY),
-  returnToStart: () => explorer.returnToStart(),
+  returnToStart: () => {
+    explorer.returnToStart();
+    drawAgain();
+  },
+  playingChanged: drawAgain,
 });
 
 // Called by the browser before every screen refresh, with the time in milliseconds.
@@ -82,8 +92,11 @@ function frame(time: number): void {
   lastTime = time;
   if (controls.isPlaying()) {
     explorer.update(controls.forward(), controls.right(), seconds, controls.running());
+    view.render(walker);
+  } else if (needsDrawing) {
+    view.render(walker);
+    needsDrawing = false;
   }
-  view.render(walker);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

@@ -6,6 +6,23 @@ It is a TypeScript and Three.js rewrite of the terminal prototype [MazeMaker](ht
 
 Play it at https://marsaielda.github.io/PP_heavens-library/
 
+![A long corridor of bookshelves fading into light](public/cover.jpg)
+
+## For visitors
+
+Explore an endless library of bookshelves and white marble, in first person. Its floors are linked by hidden passages that look exactly like the corridors around them, so you may never notice you've moved. Find the Last Gate, and if you're curious, look for the garden hidden under the glass dome. A new library opens every Monday.
+
+Controls:
+
+- W A S D or the arrow keys: walk
+- Shift: run
+- Mouse: look around (click the game first)
+- Esc: pause, and free the mouse
+
+## In a frame on another page
+
+The game can sit in an iframe, as it does on the portfolio: `<iframe src="/PP_heavens-library/" allow="fullscreen"></iframe>`. There its menu offers a Full screen button. On its own page it offers a link to the portfolio instead. It only draws while you play, so a paused game in a page costs the visitor's computer nothing. Below about 430 px high, the menu becomes compact, so it still fits a phone-sized frame. `public/cover.jpg` (1280x720) is the picture for the game's card on the portfolio.
+
 ## The weekly library
 
 Every Monday at 00:00 UTC a new library opens, the same for everyone. Its seed is worked out from the date that week starts (`src/weekly.ts`), so no server is needed and nothing is updated by hand. The browser remembers whether you found this week's star, in `localStorage` (much like a cookie); that is the only thing the game saves.

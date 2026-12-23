@@ -47,7 +47,8 @@
       #menu[hidden],
       #star[hidden],
       #message[hidden],
-      button[hidden] {
+      button[hidden],
+      #portfolio[hidden] {
         display: none;
       }
       .panel {
@@ -114,10 +115,81 @@
         margin: 0.8rem 0 0;
         color: #8a3324;
       }
+      #portfolio {
+        display: block;
+        margin-top: 0.9rem;
+        color: #6b4423;
+        font-size: 0.9rem;
+      }
+      #short-controls {
+        display: none;
+      }
       #seed {
         margin: 0.4rem 0 0;
         font-size: 0.8rem;
         color: #8c7c66;
+      }
+      /* A small frame, for example the portfolio page on a phone (about 360x200 px): a compact menu, the
+         controls on one line, and the buttons side by side. */
+      @media (max-height: 430px) {
+        .panel {
+          width: min(30rem, 94vw);
+          max-height: 92vh;
+          overflow-y: auto;
+          box-sizing: border-box;
+          padding: 0.7rem 1rem;
+        }
+        h1 {
+          font-size: 1.25rem;
+          margin: 0;
+        }
+        .tagline {
+          margin: 0 0 0.3rem;
+          font-size: 0.9rem;
+        }
+        dl {
+          display: none;
+        }
+        #short-controls {
+          display: block;
+          margin: 0 0 0.3rem;
+          font-size: 0.75rem;
+          color: #6b5a44;
+        }
+        .menu-buttons {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem;
+        }
+        .menu-buttons button {
+          flex: 1 1 6rem;
+          width: auto;
+          margin-top: 0;
+          padding: 0.45rem 0.6rem;
+          font-size: 0.9rem;
+        }
+        #menu-note {
+          margin: 0.3rem 0 0;
+          font-size: 0.8rem;
+        }
+        #menu-note:empty {
+          display: none;
+        }
+        #seed,
+        #portfolio {
+          margin-top: 0.3rem;
+          font-size: 0.7rem;
+        }
+        #star {
+          font-size: 1.5rem;
+          top: 0.4rem;
+          left: 0.6rem;
+        }
+        #message {
+          bottom: 0.8rem;
+          padding: 0.4rem 0.8rem;
+          font-size: 0.85rem;
+        }
       }
     </style>
   </head>
@@ -139,10 +211,15 @@
           <dt>Esc</dt>
           <dd>Pause and free the mouse</dd>
         </dl>
-        <button id="continue">Enter the library</button>
-        <button id="restart" class="secondary">Return to start</button>
+        <p id="short-controls">WASD or arrows walk, Shift runs, the mouse looks, Esc pauses</p>
+        <div class="menu-buttons">
+          <button id="continue">Enter the library</button>
+          <button id="restart" class="secondary">Return to start</button>
+          <button id="fullscreen" class="secondary" hidden>Full screen</button>
+        </div>
         <p id="menu-note"></p>
         <p id="seed"></p>
+        <a id="portfolio" href="https://marsaielda.github.io/programming-projects/" hidden>More of my projects</a>
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>

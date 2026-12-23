@@ -5,6 +5,9 @@
  * the view. Browsers always let Esc release a captured mouse, and a page can't stop that, which is good: the
  * player can never get stuck. So the game doesn't listen for Esc itself. It notices the mouse being released and
  * opens the pause menu, and the mouse is free to browse the rest of the website.
+ *
+ * The game can also sit in a frame on another page (the portfolio). There the menu offers full screen, and on
+ * its own it offers a link to the portfolio instead.
  */
 
 /** The keys for walking: WASD and the arrow keys. KeyboardEvent.code names the key's place on the keyboard,
@@ -16,12 +19,16 @@ const RIGHT = ["KeyD", "ArrowRight"];
 /** Held down while walking, to run. */
 const RUN = ["ShiftLeft", "ShiftRight"];
 const GAME_KEYS = [...FORWARD, ...BACK, ...LEFT, ...RIGHT, ...RUN];
+/** Keys the game doesn't use, but that would scroll the page around the game. */
+const SCROLL_KEYS = ["Space", "PageUp", "PageDown", "Home", "End"];
 
 export interface ControlsListener {
   /** The mouse moved this many pixels while playing. */
   look(mouseX: number, mouseY: number): void;
   /** "Return to start" was chosen in the pause menu. */
   returnToStart(): void;
+  /** The game started or stopped: the menu opened or closed. */
+  playingChanged(playing: boolean): void;
 }
 
 export class Controls {
@@ -29,6 +36,7 @@ export class Controls {
   private readonly menu: HTMLElement;
   private readonly continueButton: HTMLButtonElement;
   private readonly restartButton: HTMLButtonElement;
+  private readonly fullscreenButton: HTMLButtonElement;
   private readonly menuNote: HTMLElement;
   private readonly menuTitle: HTMLElement;
   private readonly menuText: HTMLElement;
@@ -43,6 +51,7 @@ export class Controls {
     this.menu = element("menu");
     this.continueButton = element("continue") as HTMLButtonElement;
     this.restartButton = element("restart") as HTMLButtonElement;
+    this.fullscreenButton = element("fullscreen") as HTMLButtonElement;
     this.menuNote = element("menu-note");
     this.menuTitle = element("menu-title");
     this.menuText = element("menu-text");
@@ -58,7 +67,23 @@ export class Controls {
         this.started = true;
       }
       this.showMenu(!this.isPlaying());
+      this.listener.playingChanged(this.isPlaying());
     });
+
+    // In a frame on another page: full screen, if the page allows it. On its own: a link to the portfolio.
+    const embedded = window.self !== window.top;
+    element("portfolio").hidden = embedded;
+    if (embedded && document.fullscreenEnabled) {
+      this.fullscreenButton.addEventListener("click", () => {
+        if (document.fullscreenElement === null) {
+          document.documentElement.requestFullscreen().catch(() => {}); // refused: the button just does nothing
+        } else {
+          document.exitFullscreen();
+        }
+      });
+      document.addEventListener("fullscreenchange", () => this.showFullscreenButton());
+      this.showFullscreenButton();
+    }
     // Some browsers report a refusal only here, others here as well as through requestPointerLock.
     document.addEventListener("pointerlockerror", () => {
       if (this.menuNote.textContent === "") {
@@ -74,6 +99,8 @@ export class Controls {
       if (this.isPlaying() && GAME_KEYS.includes(event.code)) {
         this.held.add(event.code);
         event.preventDefault(); // stops the arrow keys from scrolling the page around the game
+      } else if (this.isPlaying() && SCROLL_KEYS.includes(event.code)) {
+        event.preventDefault();
       }
     });
     document.addEventListener("keyup", (event) => this.held.delete(event.code));
@@ -135,6 +162,11 @@ export class Controls {
     } else {
       this.showMenu(true);
     }
+  }
+
+  private showFullscreenButton(): void {
+    this.fullscreenButton.hidden = false;
+    this.fullscreenButton.textContent = document.fullscreenElement === null ? "Full screen" : "Leave full screen";
   }
 
   private showMenu(open: boolean): void {
