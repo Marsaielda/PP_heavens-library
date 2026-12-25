@@ -15,6 +15,54 @@
       }
       #game canvas {
         display: block;
+        /* A finger held on the game mustn't select text or open the "copy image" menu. */
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      /* While playing by touch, fingers steer the game: the browser mustn't scroll or zoom with them. */
+      .touch-playing,
+      .touch-playing body,
+      .touch-playing #game canvas {
+        touch-action: none;
+      }
+      /* The touch stick: a faint ring with a knob, waiting at the bottom left, brighter under a thumb. Fingers
+         go straight through it to the game's picture, which reads them. */
+      #stick {
+        position: fixed;
+        box-sizing: border-box;
+        border: 2px solid rgba(246, 242, 234, 0.55);
+        border-radius: 50%;
+        background: rgba(30, 22, 14, 0.18);
+        opacity: 0.45;
+        pointer-events: none;
+      }
+      #stick.held {
+        opacity: 0.9;
+      }
+      #stick-knob {
+        position: absolute;
+        inset: 27%;
+        border-radius: 50%;
+        background: rgba(246, 242, 234, 0.75);
+      }
+      #pause {
+        position: fixed;
+        top: 0.6rem;
+        right: 0.6rem;
+        width: 2.8rem;
+        height: 2.8rem;
+        margin: 0;
+        padding: 0;
+        font-size: 1.1rem;
+        line-height: 1;
+        color: #f6f2ea;
+        background: rgba(30, 22, 14, 0.55);
+        border-radius: 50%;
+      }
+      #star,
+      #message {
+        pointer-events: none; /* fingers on them still reach the game */
       }
       #menu {
         position: fixed;
@@ -48,7 +96,9 @@
       #star[hidden],
       #message[hidden],
       button[hidden],
-      #portfolio[hidden] {
+      #stick[hidden],
+      #portfolio[hidden],
+      #own-page[hidden] {
         display: none;
       }
       .panel {
@@ -115,13 +165,14 @@
         margin: 0.8rem 0 0;
         color: #8a3324;
       }
-      #portfolio {
+      #portfolio,
+      #own-page {
         display: block;
         margin-top: 0.9rem;
         color: #6b4423;
         font-size: 0.9rem;
       }
-      #short-controls {
+      .short-controls {
         display: none;
       }
       #seed {
@@ -150,7 +201,7 @@
         dl {
           display: none;
         }
-        #short-controls {
+        .short-controls {
           display: block;
           margin: 0 0 0.3rem;
           font-size: 0.75rem;
@@ -176,7 +227,8 @@
           display: none;
         }
         #seed,
-        #portfolio {
+        #portfolio,
+        #own-page {
           margin-top: 0.3rem;
           font-size: 0.7rem;
         }
@@ -190,6 +242,37 @@
           padding: 0.4rem 0.8rem;
           font-size: 0.85rem;
         }
+        #own-page {
+          font-size: 0.85rem; /* the way out of a cramped frame: big enough to tap */
+        }
+        #turn-sideways {
+          margin: 0 0 0.3rem;
+          font-size: 0.75rem;
+        }
+      }
+      /* The controls in the menu: keys and mouse, or fingers on a touch screen (phones and tablets). Last, so
+         these win over the rules above. */
+      #turn-sideways {
+        display: none;
+      }
+      @media not (pointer: coarse) {
+        .touch-only {
+          display: none;
+        }
+      }
+      @media (pointer: coarse) {
+        .keys-only {
+          display: none;
+        }
+      }
+      /* A phone held upright leaves the thumbs little room: suggest turning it, without forcing it. */
+      @media (pointer: coarse) and (orientation: portrait) {
+        #turn-sideways {
+          display: block;
+          margin: 0 0 0.8rem;
+          font-size: 0.85rem;
+          color: #6b5a44;
+        }
       }
     </style>
   </head>
@@ -197,11 +280,13 @@
     <div id="game"></div>
     <div id="star" title="You found the hidden garden" hidden>&#9733;</div>
     <div id="message" hidden></div>
+    <div id="stick" hidden><div id="stick-knob"></div></div>
+    <button id="pause" aria-label="Pause" hidden>&#10074;&#10074;</button>
     <div id="menu">
       <div class="panel">
         <h1 id="menu-title">Heaven's Library</h1>
         <p id="menu-text" class="tagline">Find the Last Gate.</p>
-        <dl>
+        <dl class="keys-only">
           <dt>W A S D or arrows</dt>
           <dd>Walk</dd>
           <dt>Shift</dt>
@@ -211,7 +296,19 @@
           <dt>Esc</dt>
           <dd>Pause and free the mouse</dd>
         </dl>
-        <p id="short-controls">WASD or arrows walk, Shift runs, the mouse looks, Esc pauses</p>
+        <dl class="touch-only">
+          <dt>Left thumb</dt>
+          <dd>Walk: push the stick</dd>
+          <dt>Flick forward twice</dt>
+          <dd>Run, while you hold it</dd>
+          <dt>Other finger</dt>
+          <dd>Drag to look around</dd>
+          <dt>&#10074;&#10074;</dt>
+          <dd>Pause</dd>
+        </dl>
+        <p class="short-controls keys-only">WASD or arrows walk, Shift runs, the mouse looks, Esc pauses</p>
+        <p class="short-controls touch-only">Left thumb walks, flick up twice to run, drag to look</p>
+        <p id="turn-sideways">Turn your phone sideways for more room.</p>
         <div class="menu-buttons">
           <button id="continue">Enter the library</button>
           <button id="restart" class="secondary">Return to start</button>
@@ -219,6 +316,7 @@
         </div>
         <p id="menu-note"></p>
         <p id="seed"></p>
+        <a id="own-page" href="./" target="_blank" rel="noopener" hidden>Open the game on its own, with more room</a>
         <a id="portfolio" href="https://marsaielda.github.io/programming-projects/" hidden>More of my projects</a>
       </div>
     </div>

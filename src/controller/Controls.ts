@@ -1,14 +1,19 @@
 /**
- * The keyboard, the mouse and the pause menu.
+ * The keyboard, the mouse, the fingers and the pause menu: the one door main.ts asks which way to walk.
  *
- * Playing "captures" the mouse (the browser's pointer lock): the cursor disappears and moving the mouse turns
- * the view. Browsers always let Esc release a captured mouse, and a page can't stop that, which is good: the
- * player can never get stuck. So the game doesn't listen for Esc itself. It notices the mouse being released and
- * opens the pause menu, and the mouse is free to browse the rest of the website.
+ * With a mouse, playing "captures" it (the browser's pointer lock): the cursor disappears and moving the mouse
+ * turns the view. Browsers always let Esc release a captured mouse, and a page can't stop that, which is good:
+ * the player can never get stuck. So the game doesn't listen for Esc itself. It notices the mouse being released
+ * and opens the pause menu, and the mouse is free to browse the rest of the website.
+ *
+ * With fingers there's no mouse to capture: tapping "Enter the library" starts the game by touch, the TouchPad
+ * reads the fingers, and a pause button in the corner opens the menu again.
  *
  * The game can also sit in a frame on another page (the portfolio). There the menu offers full screen, and on
- * its own it offers a link to the portfolio instead.
+ * its own it offers a link to the portfolio instead. On a phone in a frame it also offers the game's own page,
+ * which has more room (and iPhones can't show web pages full screen).
  */
+import { TouchPad } from "./TouchPad.ts";
 
 /** The keys for walking: WASD and the arrow keys. KeyboardEvent.code names the key's place on the keyboard,
  * so on other keyboard layouts (like AZERTY) the same four keys work. */
@@ -40,8 +45,12 @@ export class Controls {
   private readonly menuNote: HTMLElement;
   private readonly menuTitle: HTMLElement;
   private readonly menuText: HTMLElement;
+  private readonly pauseButton: HTMLButtonElement;
   private readonly listener: ControlsListener;
+  private readonly touchPad: TouchPad;
   private readonly held = new Set<string>(); // the game's keys being held down now
+  private lastPointerType = "mouse"; // what pressed the last button: "mouse", "pen" or "touch"
+  private playingByTouch = false;
   private started = false;
   private ended = false; // the Last Gate was reached: only "enter again" is left
 
@@ -55,7 +64,18 @@ export class Controls {
     this.menuNote = element("menu-note");
     this.menuTitle = element("menu-title");
     this.menuText = element("menu-text");
+    this.pauseButton = element("pause") as HTMLButtonElement;
+    this.touchPad = new TouchPad(canvas, (x, y) => this.listener.look(x, y));
 
+    // Remembered before each click, so a tap on "Enter the library" starts the game by touch.
+    document.addEventListener("pointerdown", (event) => (this.lastPointerType = event.pointerType), true);
+    this.pauseButton.addEventListener("click", () => this.setPlayingByTouch(false));
+    // Switching to another app or tab pauses a game played by touch, as Esc does with a mouse.
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        this.setPlayingByTouch(false);
+      }
+    });
     this.continueButton.addEventListener("click", () => this.play());
     this.restartButton.addEventListener("click", () => {
       this.ended = false;
@@ -73,6 +93,7 @@ export class Controls {
     // In a frame on another page: full screen, if the page allows it. On its own: a link to the portfolio.
     const embedded = window.self !== window.top;
     element("portfolio").hidden = embedded;
+    element("own-page").hidden = !(embedded && window.matchMedia("(pointer: coarse)").matches);
     if (embedded && document.fullscreenEnabled) {
       this.fullscreenButton.addEventListener("click", () => {
         if (document.fullscreenElement === null) {
@@ -108,24 +129,26 @@ export class Controls {
     this.showMenu(true);
   }
 
-  /** True while the mouse is captured and the game is running. */
+  /** True while the game is running: the mouse is captured, or it's played by touch. */
   isPlaying(): boolean {
-    return document.pointerLockElement === this.canvas;
+    return document.pointerLockElement === this.canvas || this.playingByTouch;
   }
 
-  /** -1, 0 or 1: back, still or forward. */
+  /** -1 to 1: back, still or forward. The keys win over the touch stick. */
   forward(): number {
-    return this.anyHeld(FORWARD) - this.anyHeld(BACK);
+    const keys = this.anyHeld(FORWARD) - this.anyHeld(BACK);
+    return keys !== 0 ? keys : this.touchPad.forward();
   }
 
-  /** -1, 0 or 1: left, still or right. */
+  /** -1 to 1: left, still or right. */
   right(): number {
-    return this.anyHeld(RIGHT) - this.anyHeld(LEFT);
+    const keys = this.anyHeld(RIGHT) - this.anyHeld(LEFT);
+    return keys !== 0 ? keys : this.touchPad.right();
   }
 
-  /** True while Shift is held. */
+  /** True while Shift is held, or after a double flick forward on the touch stick. */
   running(): boolean {
-    return this.anyHeld(RUN) === 1;
+    return this.anyHeld(RUN) === 1 || this.touchPad.running();
   }
 
   private anyHeld(keys: string[]): number {
@@ -134,6 +157,10 @@ export class Controls {
 
   private async play(): Promise<void> {
     this.menuNote.textContent = "";
+    if (this.lastPointerType === "touch") {
+      this.setPlayingByTouch(true);
+      return;
+    }
     try {
       await this.canvas.requestPointerLock();
     } catch (error) {
@@ -157,11 +184,32 @@ export class Controls {
     this.ended = true;
     this.menuTitle.textContent = title;
     this.menuText.textContent = text;
-    if (this.isPlaying()) {
+    if (this.playingByTouch) {
+      this.setPlayingByTouch(false);
+    } else if (this.isPlaying()) {
       document.exitPointerLock(); // the menu then opens by itself, as after Esc
     } else {
       this.showMenu(true);
     }
+  }
+
+  /**
+   * Starts or pauses a game played by touch. While it runs, the page ignores the browser's own finger gestures
+   * (scrolling, zooming), so a swipe on the game looks around instead of scrolling the page around the frame.
+   */
+  private setPlayingByTouch(playing: boolean): void {
+    if (playing === this.playingByTouch) {
+      return;
+    }
+    this.playingByTouch = playing;
+    if (playing) {
+      this.started = true;
+    }
+    document.documentElement.classList.toggle("touch-playing", playing);
+    this.pauseButton.hidden = !playing;
+    this.touchPad.setActive(playing);
+    this.showMenu(!playing);
+    this.listener.playingChanged(playing);
   }
 
   private showFullscreenButton(): void {

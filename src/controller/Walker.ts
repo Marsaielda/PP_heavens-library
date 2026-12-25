@@ -48,19 +48,22 @@ export class Walker implements Viewpoint {
   }
 
   /**
-   * Walks, or runs, for a number of seconds. forward and right are -1, 0 or 1 (1 = forward or right); walking
-   * diagonally isn't faster than walking straight.
+   * Walks, or runs, for a number of seconds. forward and right go from -1 to 1 (1 = forward or right): the keys
+   * give -1, 0 or 1, and the touch stick anything in between, so a small push walks slowly. Walking diagonally
+   * isn't faster than walking straight.
    */
   walk(forward: number, right: number, seconds: number, running = false): void {
     const length = Math.hypot(forward, right);
     if (length === 0) {
       return;
     }
+    // Never faster than full speed: two keys at once (length 1.4) walk as fast as one, a part push slower.
+    const scale = Math.max(1, length);
     // Facing north is -z. Turning by yaw turns "forward" and "right" with it.
     const sin = Math.sin(this.yaw);
     const cos = Math.cos(this.yaw);
-    const dirX = (-sin * forward + cos * right) / length;
-    const dirZ = (-cos * forward - sin * right) / length;
+    const dirX = (-sin * forward + cos * right) / scale;
+    const dirZ = (-cos * forward - sin * right) / scale;
     const speed = running ? RUN_SPEED : WALK_SPEED;
     let remaining = seconds;
     while (remaining > 0) {
