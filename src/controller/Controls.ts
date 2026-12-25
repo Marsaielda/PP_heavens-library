@@ -146,7 +146,7 @@ export class Controls {
     return keys !== 0 ? keys : this.touchPad.right();
   }
 
-  /** True while Shift is held, or after a double flick forward on the touch stick. */
+  /** True while Shift is held, or after a double-tap while walking by touch. */
   running(): boolean {
     return this.anyHeld(RUN) === 1 || this.touchPad.running();
   }

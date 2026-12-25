@@ -1,8 +1,10 @@
 /**
  * Playing with fingers, on a phone or tablet, the way many phone games do it:
  * - a thumb on the left part of the screen grabs a stick, which appears right under it: push it to walk that way;
- * - flick the stick forward, let go and push forward again quickly, and you run until you let go;
- * - any other finger dragged across the screen looks around, as the mouse does.
+ * - any other finger dragged across the screen looks around, as the mouse does;
+ * - a quick double-tap anywhere starts running: with the walking thumb (keep it down on the second tap), or with
+ *   another finger while the thumb keeps walking. You run until the thumb lets go of the stick, or brings it back
+ *   to the centre.
  *
  * It only reads fingers (pointer events of type "touch"), so the mouse and the keyboard work as before. Controls
  * switches it on while the game is played by touch, and asks it which way the stick points.
@@ -17,12 +19,23 @@ const STICK_MIN_RADIUS = 28;
 const STICK_MAX_RADIUS = 60;
 /** A push smaller than this (part of the radius) doesn't walk, so a resting thumb stays still. */
 const DEAD_ZONE = 0.15;
-/** Pushing at least this far forward counts as "forward" for the double-tap that starts running. */
-const FORWARD_PUSH = 0.5;
-/** The second forward push must come this soon after the first one ended, in milliseconds. */
+/** A touch counts as a tap if it's this short, in milliseconds, and moves less than TAP_MOVE pixels. */
+const TAP_MS = 250;
+const TAP_MOVE = 15;
+/** For a double-tap, the second tap must come this soon after the first, and this near it, in pixels. */
 const DOUBLE_TAP_MS = 350;
+const DOUBLE_TAP_DISTANCE = 80;
 /** A finger turns the view this many times as far as the mouse would, per pixel: a screen is much smaller. */
 const LOOK_SPEED = 1.8;
+
+/** A finger on the screen: where and when it came down, and where it was last. */
+interface Finger {
+  downAt: number;
+  startX: number;
+  startY: number;
+  x: number;
+  y: number;
+}
 
 export class TouchPad {
   private readonly surface: HTMLElement;
@@ -30,6 +43,7 @@ export class TouchPad {
   private readonly stick: HTMLElement;
   private readonly knob: HTMLElement;
   private active = false;
+  private readonly fingers = new Map<number, Finger>(); // every finger on the game, by pointerId
   private stickFinger: number | null = null; // the pointerId of the thumb on the stick
   private centreX = 0; // where the stick's centre is, on the screen
   private centreY = 0;
@@ -37,8 +51,8 @@ export class TouchPad {
   private forwardValue = 0;
   private rightValue = 0;
   private runningNow = false;
-  private forwardEndedAt = -Infinity; // when the last forward push ended, for the double-tap
-  private readonly lookFingers = new Map<number, { x: number; y: number }>(); // the other fingers, and where they were
+  private pushedWhileRunning = false; // so a stick still at its centre right after a double-tap keeps running
+  private lastTap = { endedAt: -Infinity, x: 0, y: 0 }; // when and where the last tap was, for the double-tap
 
   /** surface is what the fingers touch (the game's picture); look turns the view, as the mouse would. */
   constructor(surface: HTMLElement, look: (x: number, y: number) => void) {
@@ -55,9 +69,12 @@ export class TouchPad {
   /** Starts or stops listening to fingers. Stopping lets go of everything, so nothing keeps walking. */
   setActive(active: boolean): void {
     this.active = active;
+    this.fingers.clear();
     this.stickFinger = null;
-    this.lookFingers.clear();
-    this.setStick(0, 0, performance.now());
+    this.forwardValue = 0;
+    this.rightValue = 0;
+    this.runningNow = false;
+    this.lastTap.endedAt = -Infinity;
     this.stick.hidden = !active;
     if (active) {
       this.placeStickAtRest();
@@ -74,7 +91,7 @@ export class TouchPad {
     return this.rightValue;
   }
 
-  /** True while running: after the double flick forward, until the stick stops pointing forward. */
+  /** True while running: after a double-tap, until the stick is let go or back at its centre. */
   running(): boolean {
     return this.runningNow;
   }
@@ -85,26 +102,43 @@ export class TouchPad {
     }
     event.preventDefault();
     this.surface.setPointerCapture(event.pointerId); // keeps sending this finger's moves, even off the picture
-    const inStickArea =
-      event.clientX < window.innerWidth * STICK_AREA_RIGHT && event.clientY > window.innerHeight * STICK_AREA_TOP;
+    const { clientX: x, clientY: y } = event;
+    this.fingers.set(event.pointerId, { downAt: event.timeStamp, startX: x, startY: y, x, y });
+    const inStickArea = x < window.innerWidth * STICK_AREA_RIGHT && y > window.innerHeight * STICK_AREA_TOP;
     if (inStickArea && this.stickFinger === null) {
       this.stickFinger = event.pointerId;
       this.radius = stickRadius();
-      this.centreX = event.clientX;
-      this.centreY = event.clientY;
+      this.centreX = x;
+      this.centreY = y;
       this.showStick(0, 0);
-    } else {
-      this.lookFingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      // The walking thumb's own double-tap: it runs as soon as it comes down the second time, and stays down.
+      if (this.isSecondTap(event)) {
+        this.startRunning();
+      }
     }
   }
 
+  /** True if this finger is quick enough after the last tap, and near enough to it, to make a double-tap. */
+  private isSecondTap(event: PointerEvent): boolean {
+    const near = Math.hypot(event.clientX - this.lastTap.x, event.clientY - this.lastTap.y) < DOUBLE_TAP_DISTANCE;
+    return near && event.timeStamp - this.lastTap.endedAt < DOUBLE_TAP_MS;
+  }
+
+  private startRunning(): void {
+    this.runningNow = true;
+    this.pushedWhileRunning = false;
+    this.lastTap.endedAt = -Infinity; // a third tap doesn't count again
+  }
+
   private move(event: PointerEvent): void {
-    if (!this.active) {
+    const finger = this.fingers.get(event.pointerId);
+    if (!this.active || finger === undefined) {
       return;
     }
+    const { clientX: x, clientY: y } = event;
     if (event.pointerId === this.stickFinger) {
-      let dx = (event.clientX - this.centreX) / this.radius;
-      let dy = (event.clientY - this.centreY) / this.radius;
+      let dx = (x - this.centreX) / this.radius;
+      let dy = (y - this.centreY) / this.radius;
       const length = Math.hypot(dx, dy);
       if (length > 1) {
         dx /= length; // the knob stops at the stick's edge
@@ -112,47 +146,47 @@ export class TouchPad {
       }
       this.showStick(dx, dy);
       if (length < DEAD_ZONE) {
-        this.setStick(0, 0, event.timeStamp);
+        this.setStick(0, 0);
+        if (this.pushedWhileRunning) {
+          this.runningNow = false; // back at the centre: stop running
+        }
       } else {
-        this.setStick(-dy, dx, event.timeStamp); // up the screen is forward
+        this.setStick(-dy, dx); // up the screen is forward
+        this.pushedWhileRunning = this.runningNow;
       }
-      return;
+    } else {
+      this.look((x - finger.x) * LOOK_SPEED, (y - finger.y) * LOOK_SPEED);
     }
-    const last = this.lookFingers.get(event.pointerId);
-    if (last !== undefined) {
-      this.look((event.clientX - last.x) * LOOK_SPEED, (event.clientY - last.y) * LOOK_SPEED);
-      last.x = event.clientX;
-      last.y = event.clientY;
-    }
+    finger.x = x;
+    finger.y = y;
   }
 
   private up(event: PointerEvent): void {
+    const finger = this.fingers.get(event.pointerId);
+    if (finger === undefined) {
+      return;
+    }
+    this.fingers.delete(event.pointerId);
+    // A short touch that hardly moved was a tap.
+    const isTap =
+      event.timeStamp - finger.downAt < TAP_MS &&
+      Math.hypot(event.clientX - finger.startX, event.clientY - finger.startY) < TAP_MOVE;
+    if (isTap && event.pointerId !== this.stickFinger && this.stickFinger !== null && this.isSecondTap(event)) {
+      this.startRunning(); // another finger double-tapped while the thumb walks
+    } else if (isTap) {
+      this.lastTap = { endedAt: event.timeStamp, x: event.clientX, y: event.clientY };
+    }
     if (event.pointerId === this.stickFinger) {
       this.stickFinger = null;
-      this.setStick(0, 0, event.timeStamp);
+      this.setStick(0, 0);
+      this.runningNow = false;
       if (this.active) {
         this.placeStickAtRest();
       }
     }
-    this.lookFingers.delete(event.pointerId);
   }
 
-  /**
-   * Sets which way the stick points, and works out running: a forward push that starts soon after the last one
-   * ended is the second tap of a double-tap. Running lasts while the stick keeps pointing forward.
-   */
-  private setStick(forward: number, right: number, time: number): void {
-    const wasForward = this.forwardValue >= FORWARD_PUSH;
-    const isForward = forward >= FORWARD_PUSH;
-    if (isForward && !wasForward && time - this.forwardEndedAt < DOUBLE_TAP_MS) {
-      this.runningNow = true;
-    }
-    if (wasForward && !isForward) {
-      this.forwardEndedAt = time;
-    }
-    if (!isForward) {
-      this.runningNow = false;
-    }
+  private setStick(forward: number, right: number): void {
     this.forwardValue = forward;
     this.rightValue = right;
   }
@@ -163,7 +197,6 @@ export class TouchPad {
     this.centreX = this.radius * 1.8;
     this.centreY = window.innerHeight - this.radius * 1.8;
     this.showStick(0, 0);
-    this.stick.classList.remove("held");
   }
 
   /** Draws the stick around its centre, with the knob pushed by dx and dy (parts of the radius). */
